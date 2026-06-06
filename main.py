@@ -8,23 +8,27 @@ import sys
 # ==============================================================================
 # --- APPLE SILICON & TENSORFLOW FINAL BOSS KİLİDİ (EN ÜSTTE OLMALI) ---
 # Python hiçbir kütüphaneyi okumadan önce tüm donanım kilitlerini aktif ediyoruz.
-os.environ['OMP_NUM_THREADS'] = '1'
-os.environ['OPENBLAS_NUM_THREADS'] = '1'
-os.environ['MKL_NUM_THREADS'] = '1'
-os.environ['VECLIB_MAXIMUM_THREADS'] = '1'
-os.environ['NUMEXPR_NUM_THREADS'] = '1'
-os.environ['LOKY_MAX_CPU_COUNT'] = '1'
-os.environ['OBJC_DISABLE_INITIALIZE_FORK_SAFETY'] = 'YES'
-os.environ['TF_METAL_DISABLED'] = '1'
+import sys
+if sys.platform == 'darwin':
+    os.environ['OMP_NUM_THREADS'] = '1'
+    os.environ['OPENBLAS_NUM_THREADS'] = '1'
+    os.environ['MKL_NUM_THREADS'] = '1'
+    os.environ['VECLIB_MAXIMUM_THREADS'] = '1'
+    os.environ['NUMEXPR_NUM_THREADS'] = '1'
+    os.environ['LOKY_MAX_CPU_COUNT'] = '1'
+    os.environ['OBJC_DISABLE_INITIALIZE_FORK_SAFETY'] = 'YES'
+    os.environ['TF_METAL_DISABLED'] = '1'
+
 os.environ['CUDA_VISIBLE_DEVICES'] = '-1'
-os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
+os.environ['TF_ENABLE_ONEDNN_OPTS'] = '1'  # Windows 24-core CPU için oneDNN hızlandırmasını açıyoruz
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
 
-try:
-    from threadpoolctl import threadpool_limits
-    threadpool_limits(limits=1)
-except ImportError:
-    pass
+if sys.platform == 'darwin':
+    try:
+        from threadpoolctl import threadpool_limits
+        threadpool_limits(limits=1)
+    except ImportError:
+        pass
 # ==============================================================================
 
 import argparse

@@ -72,7 +72,10 @@ class Preprocessor:
         
         if X_scaled.shape[1] > 1 and getattr(self._cfg, "pca_n_components", 0) not in (0, None):
             try:
-                with threadpool_limits(limits=1, user_api='blas'):
+                import sys
+                from contextlib import nullcontext
+                limit_ctx = threadpool_limits(limits=1, user_api='blas') if sys.platform == 'darwin' else nullcontext()
+                with limit_ctx:
                     self._pca = PCA(n_components=self._cfg.pca_n_components, svd_solver='full')
                     X_out = self._pca.fit_transform(X_scaled_32)
                     

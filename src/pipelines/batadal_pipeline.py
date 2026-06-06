@@ -56,7 +56,11 @@ def run_batadal_experiment() -> dict:
     # =================================================================
     # DEV ZIRH: TÜM SÜREÇ (AUTOMATA + DL) BU BLOĞUN İÇİNDE ÇALIŞACAK
     # =================================================================
-    with joblib.parallel_backend('sequential'), threadpool_limits(limits=1, user_api='blas'):
+    import sys
+    from contextlib import nullcontext
+    limit_ctx = threadpool_limits(limits=1, user_api='blas') if sys.platform == 'darwin' else nullcontext()
+    backend_ctx = joblib.parallel_backend('sequential') if sys.platform == 'darwin' else nullcontext()
+    with backend_ctx, limit_ctx:
 
         # --- 1. KISIM: AUTOMATA ---
         model_name = "Automata"
