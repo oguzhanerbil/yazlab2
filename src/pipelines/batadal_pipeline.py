@@ -67,6 +67,7 @@ def run_batadal_experiment() -> dict:
         all_results[model_name] = {sc: [] for sc in scenarios}
 
         for seed in exp_cfg.random_seeds:
+            logger.info(f"Automata Deneyi (BATADAL) | Seed: {seed} çalıştırılıyor...")
             np.random.seed(seed)
 
             prep = Preprocessor(config.preprocessing)
@@ -121,8 +122,9 @@ def run_batadal_experiment() -> dict:
 
         for model_name in ["LSTM", "GRU", "1D-CNN"]:
             all_results[model_name] = {sc: [] for sc in scenarios}
-
+            logger.info(f"Derin Öğrenme Modeli (BATADAL): {model_name} deneyi başlatılıyor...")
             for seed in exp_cfg.random_seeds:
+                logger.info(f"DL Model (BATADAL): {model_name} | Seed: {seed} eğitiliyor...")
                 np.random.seed(seed)
 
                 prep = Preprocessor(config.preprocessing)
