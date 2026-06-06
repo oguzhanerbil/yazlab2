@@ -1,0 +1,98 @@
+[
+  {
+    "param": "window_size",
+    "value": 3,
+    "alphabet_size": 3,
+    "accuracy": 0.6684420772303595,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "n_states": 14,
+    "n_transitions": 54,
+    "timestamp": "2026-06-07T00:56:34.193035"
+  },
+  {
+    "param": "window_size",
+    "value": 4,
+    "alphabet_size": 3,
+    "accuracy": 0.5865128660159716,
+    "precision": 0.16304347826086957,
+    "recall": 0.03712871287128713,
+    "f1": 0.06048387096774194,
+    "n_states": 22,
+    "n_transitions": 65,
+    "timestamp": "2026-06-07T00:56:34.283489"
+  },
+  {
+    "param": "window_size",
+    "value": 5,
+    "alphabet_size": 3,
+    "accuracy": 0.5993340732519423,
+    "precision": 0.2976190476190476,
+    "recall": 0.0764525993883792,
+    "f1": 0.12165450121654502,
+    "n_states": 30,
+    "n_transitions": 66,
+    "timestamp": "2026-06-07T00:56:34.379071"
+  },
+  {
+    "param": "window_size",
+    "value": 6,
+    "alphabet_size": 3,
+    "accuracy": 0.7083888149134487,
+    "precision": 0.2765957446808511,
+    "recall": 0.14689265536723164,
+    "f1": 0.1918819188191882,
+    "n_states": 36,
+    "n_transitions": 64,
+    "timestamp": "2026-06-07T00:56:34.480555"
+  },
+  {
+    "param": "alphabet_size",
+    "value": 3,
+    "window_size": 4,
+    "accuracy": 0.5865128660159716,
+    "precision": 0.16304347826086957,
+    "recall": 0.03712871287128713,
+    "f1": 0.06048387096774194,
+    "n_states": 22,
+    "n_transitions": 65,
+    "timestamp": "2026-06-07T00:56:34.573257"
+  },
+  {
+    "param": "alphabet_size",
+    "value": 4,
+    "window_size": 4,
+    "accuracy": 0.7169476486246673,
+    "precision": 0.9885057471264368,
+    "recall": 0.21287128712871287,
+    "f1": 0.35030549898167007,
+    "n_states": 29,
+    "n_transitions": 157,
+    "timestamp": "2026-06-07T00:56:34.662770"
+  },
+  {
+    "param": "alphabet_size",
+    "value": 5,
+    "window_size": 4,
+    "accuracy": 0.5980479148181012,
+    "precision": 0.05454545454545454,
+    "recall": 0.007425742574257425,
+    "f1": 0.013071895424836602,
+    "n_states": 42,
+    "n_transitions": 230,
+    "timestamp": "2026-06-07T00:56:34.753549"
+  },
+  {
+    "param": "alphabet_size",
+    "value": 6,
+    "window_size": 4,
+    "accuracy": 0.6592724046140195,
+    "precision": 0.554945054945055,
+    "recall": 0.25,
+    "f1": 0.3447098976109215,
+    "n_states": 37,
+    "n_transitions": 189,
+    "timestamp": "2026-06-07T00:56:34.844956"
+  }
+]
