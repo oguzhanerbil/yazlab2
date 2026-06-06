@@ -1,0 +1,44 @@
+[
+  {
+    "model_1": "Automata",
+    "model_2": "LSTM",
+    "statistic": 85.0,
+    "p_value": 0.036682069301605225,
+    "significant": true
+  },
+  {
+    "model_1": "Automata",
+    "model_2": "GRU",
+    "statistic": 140.0,
+    "p_value": 0.5601714849472046,
+    "significant": false
+  },
+  {
+    "model_1": "Automata",
+    "model_2": "1D-CNN",
+    "statistic": 44.0,
+    "p_value": 0.0008081197738647461,
+    "significant": true
+  },
+  {
+    "model_1": "LSTM",
+    "model_2": "GRU",
+    "statistic": 18.0,
+    "p_value": 0.0011612731279491322,
+    "significant": true
+  },
+  {
+    "model_1": "LSTM",
+    "model_2": "1D-CNN",
+    "statistic": 97.0,
+    "p_value": 0.0801958441734314,
+    "significant": false
+  },
+  {
+    "model_1": "GRU",
+    "model_2": "1D-CNN",
+    "statistic": 38.0,
+    "p_value": 0.0003764033317565918,
+    "significant": true
+  }
+]
