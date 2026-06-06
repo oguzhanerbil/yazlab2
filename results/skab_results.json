@@ -1,0 +1,1852 @@
+[
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 42,
+    "fold": 0,
+    "metrics": {
+      "accuracy": 0.43744454303460517,
+      "precision": 0.1787709497206704,
+      "recall": 0.15841584158415842,
+      "f1": 0.1679790026246719,
+      "n_states": 22,
+      "n_transitions": 65,
+      "seed": 42,
+      "fold": 0
+    },
+    "timestamp": "2026-06-06T19:42:32.437497"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 42,
+    "fold": 1,
+    "metrics": {
+      "accuracy": 0.41585040071237755,
+      "precision": 0.1452513966480447,
+      "recall": 0.12935323383084577,
+      "f1": 0.1368421052631579,
+      "n_states": 25,
+      "n_transitions": 72,
+      "seed": 42,
+      "fold": 1
+    },
+    "timestamp": "2026-06-06T19:42:32.685215"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 42,
+    "fold": 2,
+    "metrics": {
+      "accuracy": 0.5941385435168739,
+      "precision": 0.0625,
+      "recall": 0.00997506234413965,
+      "f1": 0.017204301075268817,
+      "n_states": 28,
+      "n_transitions": 110,
+      "seed": 42,
+      "fold": 2
+    },
+    "timestamp": "2026-06-06T19:42:32.928124"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 42,
+    "fold": 3,
+    "metrics": {
+      "accuracy": 0.7055103884372177,
+      "precision": 0.6353790613718412,
+      "recall": 0.4389027431421446,
+      "f1": 0.5191740412979351,
+      "n_states": 25,
+      "n_transitions": 89,
+      "seed": 42,
+      "fold": 3
+    },
+    "timestamp": "2026-06-06T19:42:33.178050"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 42,
+    "fold": 4,
+    "metrics": {
+      "accuracy": 0.6119929453262787,
+      "precision": 0.16393442622950818,
+      "recall": 0.02506265664160401,
+      "f1": 0.043478260869565216,
+      "n_states": 20,
+      "n_transitions": 106,
+      "seed": 42,
+      "fold": 4
+    },
+    "timestamp": "2026-06-06T19:42:33.417687"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 123,
+    "fold": 0,
+    "metrics": {
+      "accuracy": 0.4241348713398403,
+      "precision": 0.19451371571072318,
+      "recall": 0.19306930693069307,
+      "f1": 0.1937888198757764,
+      "n_states": 22,
+      "n_transitions": 65,
+      "seed": 123,
+      "fold": 0
+    },
+    "timestamp": "2026-06-06T19:42:33.679865"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 123,
+    "fold": 1,
+    "metrics": {
+      "accuracy": 0.396260017809439,
+      "precision": 0.125,
+      "recall": 0.11442786069651742,
+      "f1": 0.11948051948051948,
+      "n_states": 25,
+      "n_transitions": 72,
+      "seed": 123,
+      "fold": 1
+    },
+    "timestamp": "2026-06-06T19:42:33.926406"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 123,
+    "fold": 2,
+    "metrics": {
+      "accuracy": 0.6030195381882771,
+      "precision": 0.18055555555555555,
+      "recall": 0.032418952618453865,
+      "f1": 0.05496828752642706,
+      "n_states": 28,
+      "n_transitions": 110,
+      "seed": 123,
+      "fold": 2
+    },
+    "timestamp": "2026-06-06T19:42:34.201013"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 123,
+    "fold": 3,
+    "metrics": {
+      "accuracy": 0.6919602529358627,
+      "precision": 0.6145038167938931,
+      "recall": 0.4014962593516209,
+      "f1": 0.4856711915535445,
+      "n_states": 25,
+      "n_transitions": 89,
+      "seed": 123,
+      "fold": 3
+    },
+    "timestamp": "2026-06-06T19:42:34.448870"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 123,
+    "fold": 4,
+    "metrics": {
+      "accuracy": 0.6014109347442681,
+      "precision": 0.05084745762711865,
+      "recall": 0.007518796992481203,
+      "f1": 0.013100436681222707,
+      "n_states": 20,
+      "n_transitions": 106,
+      "seed": 123,
+      "fold": 4
+    },
+    "timestamp": "2026-06-06T19:42:34.697770"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 2026,
+    "fold": 0,
+    "metrics": {
+      "accuracy": 0.4152617568766637,
+      "precision": 0.16358839050131926,
+      "recall": 0.15346534653465346,
+      "f1": 0.1583652618135377,
+      "n_states": 22,
+      "n_transitions": 65,
+      "seed": 2026,
+      "fold": 0
+    },
+    "timestamp": "2026-06-06T19:42:34.964640"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 2026,
+    "fold": 1,
+    "metrics": {
+      "accuracy": 0.38824577025823687,
+      "precision": 0.11590296495956873,
+      "recall": 0.10696517412935323,
+      "f1": 0.111254851228978,
+      "n_states": 25,
+      "n_transitions": 72,
+      "seed": 2026,
+      "fold": 1
+    },
+    "timestamp": "2026-06-06T19:42:35.210760"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 2026,
+    "fold": 2,
+    "metrics": {
+      "accuracy": 0.5994671403197158,
+      "precision": 0.109375,
+      "recall": 0.017456359102244388,
+      "f1": 0.030107526881720432,
+      "n_states": 28,
+      "n_transitions": 110,
+      "seed": 2026,
+      "fold": 2
+    },
+    "timestamp": "2026-06-06T19:42:35.457950"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 2026,
+    "fold": 3,
+    "metrics": {
+      "accuracy": 0.7000903342366757,
+      "precision": 0.6282527881040892,
+      "recall": 0.42144638403990026,
+      "f1": 0.5044776119402985,
+      "n_states": 25,
+      "n_transitions": 89,
+      "seed": 2026,
+      "fold": 3
+    },
+    "timestamp": "2026-06-06T19:42:35.705084"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 2026,
+    "fold": 4,
+    "metrics": {
+      "accuracy": 0.6067019400352733,
+      "precision": 0.07272727272727272,
+      "recall": 0.010025062656641603,
+      "f1": 0.01762114537444934,
+      "n_states": 20,
+      "n_transitions": 106,
+      "seed": 2026,
+      "fold": 4
+    },
+    "timestamp": "2026-06-06T19:42:35.955080"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 7,
+    "fold": 0,
+    "metrics": {
+      "accuracy": 0.4241348713398403,
+      "precision": 0.1867007672634271,
+      "recall": 0.1806930693069307,
+      "f1": 0.18364779874213835,
+      "n_states": 22,
+      "n_transitions": 65,
+      "seed": 7,
+      "fold": 0
+    },
+    "timestamp": "2026-06-06T19:42:36.224474"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 7,
+    "fold": 1,
+    "metrics": {
+      "accuracy": 0.41228851291184326,
+      "precision": 0.14754098360655737,
+      "recall": 0.13432835820895522,
+      "f1": 0.140625,
+      "n_states": 25,
+      "n_transitions": 72,
+      "seed": 7,
+      "fold": 1
+    },
+    "timestamp": "2026-06-06T19:42:36.471633"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 7,
+    "fold": 2,
+    "metrics": {
+      "accuracy": 0.6092362344582594,
+      "precision": 0.21739130434782608,
+      "recall": 0.03740648379052369,
+      "f1": 0.06382978723404255,
+      "n_states": 28,
+      "n_transitions": 110,
+      "seed": 7,
+      "fold": 2
+    },
+    "timestamp": "2026-06-06T19:42:36.718137"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 7,
+    "fold": 3,
+    "metrics": {
+      "accuracy": 0.7109304426377597,
+      "precision": 0.6539923954372624,
+      "recall": 0.428927680798005,
+      "f1": 0.5180722891566265,
+      "n_states": 25,
+      "n_transitions": 89,
+      "seed": 7,
+      "fold": 3
+    },
+    "timestamp": "2026-06-06T19:42:36.968433"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 7,
+    "fold": 4,
+    "metrics": {
+      "accuracy": 0.6067019400352733,
+      "precision": 0.1016949152542373,
+      "recall": 0.015037593984962405,
+      "f1": 0.026200873362445413,
+      "n_states": 20,
+      "n_transitions": 106,
+      "seed": 7,
+      "fold": 4
+    },
+    "timestamp": "2026-06-06T19:42:37.210847"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 999,
+    "fold": 0,
+    "metrics": {
+      "accuracy": 0.4303460514640639,
+      "precision": 0.18181818181818182,
+      "recall": 0.16831683168316833,
+      "f1": 0.17480719794344474,
+      "n_states": 22,
+      "n_transitions": 65,
+      "seed": 999,
+      "fold": 0
+    },
+    "timestamp": "2026-06-06T19:42:37.480390"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 999,
+    "fold": 1,
+    "metrics": {
+      "accuracy": 0.38557435440783616,
+      "precision": 0.11290322580645161,
+      "recall": 0.1044776119402985,
+      "f1": 0.10852713178294573,
+      "n_states": 25,
+      "n_transitions": 72,
+      "seed": 999,
+      "fold": 1
+    },
+    "timestamp": "2026-06-06T19:42:37.721052"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 999,
+    "fold": 2,
+    "metrics": {
+      "accuracy": 0.5976909413854352,
+      "precision": 0.03571428571428571,
+      "recall": 0.004987531172069825,
+      "f1": 0.0087527352297593,
+      "n_states": 28,
+      "n_transitions": 110,
+      "seed": 999,
+      "fold": 2
+    },
+    "timestamp": "2026-06-06T19:42:37.968116"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 999,
+    "fold": 3,
+    "metrics": {
+      "accuracy": 0.7172538392050587,
+      "precision": 0.6654135338345865,
+      "recall": 0.44139650872817954,
+      "f1": 0.5307346326836582,
+      "n_states": 25,
+      "n_transitions": 89,
+      "seed": 999,
+      "fold": 3
+    },
+    "timestamp": "2026-06-06T19:42:38.217635"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "Automata",
+    "seed": 999,
+    "fold": 4,
+    "metrics": {
+      "accuracy": 0.6102292768959435,
+      "precision": 0.10909090909090909,
+      "recall": 0.015037593984962405,
+      "f1": 0.02643171806167401,
+      "n_states": 20,
+      "n_transitions": 106,
+      "seed": 999,
+      "fold": 4
+    },
+    "timestamp": "2026-06-06T19:42:38.470816"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 42,
+    "fold": 0,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6548257372654156,
+      "precision": 0.49870801033591733,
+      "recall": 0.5009733939000649,
+      "f1": 0.49983813531887344,
+      "roc_auc": 0.571530135412855,
+      "train_time_s": 13.91,
+      "infer_time_s": 0.7093,
+      "seed": 42,
+      "fold": 0
+    },
+    "timestamp": "2026-06-06T19:43:09.854814"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 42,
+    "fold": 1,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.5769058295964126,
+      "precision": 0.3982708933717579,
+      "recall": 0.45045632333767927,
+      "f1": 0.4227592535943714,
+      "roc_auc": 0.5435201506789376,
+      "train_time_s": 13.88,
+      "infer_time_s": 0.6966,
+      "seed": 42,
+      "fold": 1
+    },
+    "timestamp": "2026-06-06T19:43:39.045132"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 42,
+    "fold": 2,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6359776536312849,
+      "precision": 0.45738636363636365,
+      "recall": 0.10068792995622264,
+      "f1": 0.16504356740133266,
+      "roc_auc": 0.5272631060268023,
+      "train_time_s": 14.53,
+      "infer_time_s": 0.7045,
+      "seed": 42,
+      "fold": 2
+    },
+    "timestamp": "2026-06-06T19:44:08.827354"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 42,
+    "fold": 3,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.5981350921082557,
+      "precision": 0.4119496855345912,
+      "recall": 0.24577861163227016,
+      "f1": 0.3078730904817861,
+      "roc_auc": 0.6724330923410407,
+      "train_time_s": 30.05,
+      "infer_time_s": 0.6826,
+      "seed": 42,
+      "fold": 3
+    },
+    "timestamp": "2026-06-06T19:45:00.825667"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 42,
+    "fold": 4,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6551953818827708,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.4905101635360818,
+      "train_time_s": 22.12,
+      "infer_time_s": 0.6872,
+      "seed": 42,
+      "fold": 4
+    },
+    "timestamp": "2026-06-06T19:45:44.583405"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 123,
+    "fold": 0,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6298033958891868,
+      "precision": 0.46484848484848484,
+      "recall": 0.49772874756651525,
+      "f1": 0.48072704481353806,
+      "roc_auc": 0.6079526447460497,
+      "train_time_s": 13.69,
+      "infer_time_s": 0.6817,
+      "seed": 123,
+      "fold": 0
+    },
+    "timestamp": "2026-06-06T19:46:13.825392"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 123,
+    "fold": 1,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6152466367713004,
+      "precision": 0.4388440860215054,
+      "recall": 0.4256844850065189,
+      "f1": 0.43216412971542023,
+      "roc_auc": 0.5335947504769984,
+      "train_time_s": 17.69,
+      "infer_time_s": 0.6946,
+      "seed": 123,
+      "fold": 1
+    },
+    "timestamp": "2026-06-06T19:46:48.604256"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 123,
+    "fold": 2,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6406703910614525,
+      "precision": 0.486646884272997,
+      "recall": 0.10256410256410256,
+      "f1": 0.16942148760330578,
+      "roc_auc": 0.5194789902590371,
+      "train_time_s": 16.4,
+      "infer_time_s": 0.7011,
+      "seed": 123,
+      "fold": 2
+    },
+    "timestamp": "2026-06-06T19:47:22.141547"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 123,
+    "fold": 3,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.5994996588583125,
+      "precision": 0.4154488517745303,
+      "recall": 0.2489055659787367,
+      "f1": 0.3113023073914744,
+      "roc_auc": 0.6450387147792961,
+      "train_time_s": 13.88,
+      "infer_time_s": 0.6832,
+      "seed": 123,
+      "fold": 3
+    },
+    "timestamp": "2026-06-06T19:47:53.210987"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 123,
+    "fold": 4,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6725133214920072,
+      "precision": 0.8421052631578947,
+      "recall": 0.061815840309079204,
+      "f1": 0.11517696460707859,
+      "roc_auc": 0.4784112821065599,
+      "train_time_s": 13.74,
+      "infer_time_s": 0.7026,
+      "seed": 123,
+      "fold": 4
+    },
+    "timestamp": "2026-06-06T19:48:24.075513"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 2026,
+    "fold": 0,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6394101876675603,
+      "precision": 0.47764849969381507,
+      "recall": 0.5061648280337443,
+      "f1": 0.4914933837429111,
+      "roc_auc": 0.6060240977174715,
+      "train_time_s": 14.49,
+      "infer_time_s": 0.7357,
+      "seed": 2026,
+      "fold": 0
+    },
+    "timestamp": "2026-06-06T19:48:53.922015"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 2026,
+    "fold": 1,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6289237668161435,
+      "precision": 0.4540622627182992,
+      "recall": 0.3898305084745763,
+      "f1": 0.4195019291476675,
+      "roc_auc": 0.5085433077181516,
+      "train_time_s": 15.79,
+      "infer_time_s": 0.9669,
+      "seed": 2026,
+      "fold": 1
+    },
+    "timestamp": "2026-06-06T19:49:36.319246"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 2026,
+    "fold": 2,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6375418994413408,
+      "precision": 0.47268408551068886,
+      "recall": 0.12445278298936835,
+      "f1": 0.19702970297029704,
+      "roc_auc": 0.5604026247280767,
+      "train_time_s": 13.74,
+      "infer_time_s": 0.7009,
+      "seed": 2026,
+      "fold": 2
+    },
+    "timestamp": "2026-06-06T19:50:05.801220"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 2026,
+    "fold": 3,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6072322037753013,
+      "precision": 0.42626728110599077,
+      "recall": 0.2313946216385241,
+      "f1": 0.29995946493717063,
+      "roc_auc": 0.5038093411670357,
+      "train_time_s": 24.49,
+      "infer_time_s": 0.9769,
+      "seed": 2026,
+      "fold": 3
+    },
+    "timestamp": "2026-06-06T19:50:48.001537"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 2026,
+    "fold": 4,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6551953818827708,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5838382352844911,
+      "train_time_s": 20.48,
+      "infer_time_s": 0.7097,
+      "seed": 2026,
+      "fold": 4
+    },
+    "timestamp": "2026-06-06T19:51:33.173108"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 7,
+    "fold": 0,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6425379803395889,
+      "precision": 0.48138801261829656,
+      "recall": 0.49513303049967555,
+      "f1": 0.48816378758797185,
+      "roc_auc": 0.5964337633364913,
+      "train_time_s": 15.85,
+      "infer_time_s": 0.9771,
+      "seed": 7,
+      "fold": 0
+    },
+    "timestamp": "2026-06-06T19:52:04.611417"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 7,
+    "fold": 1,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6038116591928251,
+      "precision": 0.42340565417488496,
+      "recall": 0.4198174706649283,
+      "f1": 0.4216039279869067,
+      "roc_auc": 0.5113900372597964,
+      "train_time_s": 19.87,
+      "infer_time_s": 0.988,
+      "seed": 7,
+      "fold": 1
+    },
+    "timestamp": "2026-06-06T19:52:48.335177"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 7,
+    "fold": 2,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.630391061452514,
+      "precision": 0.4296675191815857,
+      "recall": 0.1050656660412758,
+      "f1": 0.16884422110552763,
+      "roc_auc": 0.5541374085507197,
+      "train_time_s": 13.79,
+      "infer_time_s": 0.6965,
+      "seed": 7,
+      "fold": 2
+    },
+    "timestamp": "2026-06-06T19:53:17.395073"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 7,
+    "fold": 3,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6363429611098477,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.44367615392214843,
+      "train_time_s": 14.33,
+      "infer_time_s": 0.7001,
+      "seed": 7,
+      "fold": 3
+    },
+    "timestamp": "2026-06-06T19:53:50.587715"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 7,
+    "fold": 4,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6551953818827708,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5279475694772505,
+      "train_time_s": 16.21,
+      "infer_time_s": 0.7144,
+      "seed": 7,
+      "fold": 4
+    },
+    "timestamp": "2026-06-06T19:54:22.313159"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 999,
+    "fold": 0,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.7173815907059875,
+      "precision": 0.6236559139784946,
+      "recall": 0.4516547696301103,
+      "f1": 0.5238991343620625,
+      "roc_auc": 0.6006554517244163,
+      "train_time_s": 13.9,
+      "infer_time_s": 0.7001,
+      "seed": 999,
+      "fold": 0
+    },
+    "timestamp": "2026-06-06T19:54:51.807000"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 999,
+    "fold": 1,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.5917040358744394,
+      "precision": 0.409119696010133,
+      "recall": 0.4211212516297262,
+      "f1": 0.415033729521362,
+      "roc_auc": 0.52902349657479,
+      "train_time_s": 13.7,
+      "infer_time_s": 0.7034,
+      "seed": 999,
+      "fold": 1
+    },
+    "timestamp": "2026-06-06T19:55:20.883966"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 999,
+    "fold": 2,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6339664804469274,
+      "precision": 0.43478260869565216,
+      "recall": 0.08130081300813008,
+      "f1": 0.136986301369863,
+      "roc_auc": 0.5282522934622734,
+      "train_time_s": 15.99,
+      "infer_time_s": 0.7184,
+      "seed": 999,
+      "fold": 2
+    },
+    "timestamp": "2026-06-06T19:55:52.280912"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 999,
+    "fold": 3,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.5981350921082557,
+      "precision": 0.4119496855345912,
+      "recall": 0.24577861163227016,
+      "f1": 0.3078730904817861,
+      "roc_auc": 0.6391551680128889,
+      "train_time_s": 14.69,
+      "infer_time_s": 0.7181,
+      "seed": 999,
+      "fold": 3
+    },
+    "timestamp": "2026-06-06T19:56:28.754536"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "LSTM",
+    "seed": 999,
+    "fold": 4,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6551953818827708,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5516493584961323,
+      "train_time_s": 22.68,
+      "infer_time_s": 0.6934,
+      "seed": 999,
+      "fold": 4
+    },
+    "timestamp": "2026-06-06T19:57:07.530937"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 42,
+    "fold": 0,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6986148346738159,
+      "precision": 0.5792079207920792,
+      "recall": 0.4555483452303699,
+      "f1": 0.5099891027969488,
+      "roc_auc": 0.6335867879327899,
+      "train_time_s": 14.69,
+      "infer_time_s": 0.6678,
+      "seed": 42,
+      "fold": 0
+    },
+    "timestamp": "2026-06-06T19:57:38.700261"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 42,
+    "fold": 1,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6132286995515696,
+      "precision": 0.43603482920294706,
+      "recall": 0.424380704041721,
+      "f1": 0.4301288404360753,
+      "roc_auc": 0.5292348151402566,
+      "train_time_s": 14.88,
+      "infer_time_s": 0.6576,
+      "seed": 42,
+      "fold": 1
+    },
+    "timestamp": "2026-06-06T19:58:18.695123"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 42,
+    "fold": 2,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6366480446927374,
+      "precision": 0.4610951008645533,
+      "recall": 0.10006253908692933,
+      "f1": 0.1644398766700925,
+      "roc_auc": 0.544201065338994,
+      "train_time_s": 35.05,
+      "infer_time_s": 0.6584,
+      "seed": 42,
+      "fold": 2
+    },
+    "timestamp": "2026-06-06T19:59:14.282327"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 42,
+    "fold": 3,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6363429611098477,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.6208572325180007,
+      "train_time_s": 19.51,
+      "infer_time_s": 0.6451,
+      "seed": 42,
+      "fold": 3
+    },
+    "timestamp": "2026-06-06T19:59:50.668661"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 42,
+    "fold": 4,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6551953818827708,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5768950379268337,
+      "train_time_s": 17.03,
+      "infer_time_s": 0.6714,
+      "seed": 42,
+      "fold": 4
+    },
+    "timestamp": "2026-06-06T20:00:37.647183"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 123,
+    "fold": 0,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.5938337801608579,
+      "precision": 0.42605445808862785,
+      "recall": 0.517845554834523,
+      "f1": 0.46748681898066785,
+      "roc_auc": 0.6268467675694559,
+      "train_time_s": 14.75,
+      "infer_time_s": 0.6757,
+      "seed": 123,
+      "fold": 0
+    },
+    "timestamp": "2026-06-06T20:01:08.641598"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 123,
+    "fold": 1,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.613677130044843,
+      "precision": 0.4359322033898305,
+      "recall": 0.41916558018252936,
+      "f1": 0.4273845131272848,
+      "roc_auc": 0.545648597611131,
+      "train_time_s": 14.8,
+      "infer_time_s": 0.6663,
+      "seed": 123,
+      "fold": 1
+    },
+    "timestamp": "2026-06-06T20:01:44.372866"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 123,
+    "fold": 2,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6618994413407822,
+      "precision": 0.7654320987654321,
+      "recall": 0.07754846779237023,
+      "f1": 0.1408290743895514,
+      "roc_auc": 0.49961554552958604,
+      "train_time_s": 28.53,
+      "infer_time_s": 0.6639,
+      "seed": 123,
+      "fold": 2
+    },
+    "timestamp": "2026-06-06T20:02:33.574373"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 123,
+    "fold": 3,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6363429611098477,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.3628432664983163,
+      "train_time_s": 19.4,
+      "infer_time_s": 0.6601,
+      "seed": 123,
+      "fold": 3
+    },
+    "timestamp": "2026-06-06T20:03:20.703391"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 123,
+    "fold": 4,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6551953818827708,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5686146968417181,
+      "train_time_s": 17.17,
+      "infer_time_s": 0.6829,
+      "seed": 123,
+      "fold": 4
+    },
+    "timestamp": "2026-06-06T20:04:11.060602"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 2026,
+    "fold": 0,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6570598748882931,
+      "precision": 0.5019736842105263,
+      "recall": 0.49513303049967555,
+      "f1": 0.4985298921920941,
+      "roc_auc": 0.6154972489599997,
+      "train_time_s": 14.77,
+      "infer_time_s": 0.655,
+      "seed": 2026,
+      "fold": 0
+    },
+    "timestamp": "2026-06-06T20:04:42.059705"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 2026,
+    "fold": 1,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6161434977578475,
+      "precision": 0.43642857142857144,
+      "recall": 0.3983050847457627,
+      "f1": 0.4164962508520791,
+      "roc_auc": 0.49762859798542225,
+      "train_time_s": 21.66,
+      "infer_time_s": 0.9508,
+      "seed": 2026,
+      "fold": 1
+    },
+    "timestamp": "2026-06-06T20:05:20.320103"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 2026,
+    "fold": 2,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6491620111731844,
+      "precision": 0.5674418604651162,
+      "recall": 0.07629768605378362,
+      "f1": 0.1345093715545755,
+      "roc_auc": 0.5485403124866811,
+      "train_time_s": 21.45,
+      "infer_time_s": 0.643,
+      "seed": 2026,
+      "fold": 2
+    },
+    "timestamp": "2026-06-06T20:05:58.059975"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 2026,
+    "fold": 3,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6363429611098477,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.6281503673891965,
+      "train_time_s": 14.77,
+      "infer_time_s": 0.6739,
+      "seed": 2026,
+      "fold": 3
+    },
+    "timestamp": "2026-06-06T20:06:35.897161"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 2026,
+    "fold": 4,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6551953818827708,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5742542445257952,
+      "train_time_s": 14.94,
+      "infer_time_s": 0.6806,
+      "seed": 2026,
+      "fold": 4
+    },
+    "timestamp": "2026-06-06T20:07:06.986522"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 7,
+    "fold": 0,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6371760500446828,
+      "precision": 0.4741110417966313,
+      "recall": 0.49318624269954575,
+      "f1": 0.48346055979643765,
+      "roc_auc": 0.6224222196918525,
+      "train_time_s": 15.21,
+      "infer_time_s": 0.7969,
+      "seed": 7,
+      "fold": 0
+    },
+    "timestamp": "2026-06-06T20:07:38.634504"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 7,
+    "fold": 1,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6560538116591929,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5371351440709157,
+      "train_time_s": 15.82,
+      "infer_time_s": 0.7699,
+      "seed": 7,
+      "fold": 1
+    },
+    "timestamp": "2026-06-06T20:08:16.404942"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 7,
+    "fold": 2,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6366480446927374,
+      "precision": 0.45514950166112955,
+      "recall": 0.08567854909318325,
+      "f1": 0.14421052631578948,
+      "roc_auc": 0.5530104655117376,
+      "train_time_s": 15.04,
+      "infer_time_s": 0.7112,
+      "seed": 7,
+      "fold": 2
+    },
+    "timestamp": "2026-06-06T20:08:48.053150"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 7,
+    "fold": 3,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6363429611098477,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.6159572570597867,
+      "train_time_s": 17.28,
+      "infer_time_s": 0.6521,
+      "seed": 7,
+      "fold": 3
+    },
+    "timestamp": "2026-06-06T20:09:34.010570"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 7,
+    "fold": 4,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6551953818827708,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5640455405667544,
+      "train_time_s": 24.0,
+      "infer_time_s": 0.6682,
+      "seed": 7,
+      "fold": 4
+    },
+    "timestamp": "2026-06-06T20:10:37.283579"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 999,
+    "fold": 0,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.7401697944593387,
+      "precision": 0.7467362924281984,
+      "recall": 0.3711875405580792,
+      "f1": 0.49588209796272215,
+      "roc_auc": 0.6555420438729249,
+      "train_time_s": 14.74,
+      "infer_time_s": 0.65,
+      "seed": 999,
+      "fold": 0
+    },
+    "timestamp": "2026-06-06T20:11:08.412137"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 999,
+    "fold": 1,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.5645739910313902,
+      "precision": 0.38180764774044035,
+      "recall": 0.42959582790091266,
+      "f1": 0.40429447852760736,
+      "roc_auc": 0.5272856046718669,
+      "train_time_s": 22.6,
+      "infer_time_s": 0.9366,
+      "seed": 999,
+      "fold": 1
+    },
+    "timestamp": "2026-06-06T20:11:49.918075"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 999,
+    "fold": 2,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.656536312849162,
+      "precision": 0.69375,
+      "recall": 0.06941838649155722,
+      "f1": 0.12620807276861853,
+      "roc_auc": 0.5330592790521893,
+      "train_time_s": 19.6,
+      "infer_time_s": 0.6693,
+      "seed": 999,
+      "fold": 2
+    },
+    "timestamp": "2026-06-06T20:12:35.188427"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 999,
+    "fold": 3,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6363429611098477,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.6128370081193526,
+      "train_time_s": 24.39,
+      "infer_time_s": 0.6692,
+      "seed": 999,
+      "fold": 3
+    },
+    "timestamp": "2026-06-06T20:13:27.623752"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "GRU",
+    "seed": 999,
+    "fold": 4,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6551953818827708,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5682015307764532,
+      "train_time_s": 21.41,
+      "infer_time_s": 0.7032,
+      "seed": 999,
+      "fold": 4
+    },
+    "timestamp": "2026-06-06T20:14:17.057104"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 42,
+    "fold": 0,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6456657730116175,
+      "precision": 0.48594628357276703,
+      "recall": 0.5048669695003245,
+      "f1": 0.4952259707192871,
+      "roc_auc": 0.5657921414334152,
+      "train_time_s": 5.74,
+      "infer_time_s": 0.3145,
+      "seed": 42,
+      "fold": 0
+    },
+    "timestamp": "2026-06-06T20:14:29.292300"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 42,
+    "fold": 1,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.5926008968609865,
+      "precision": 0.41270820481184456,
+      "recall": 0.4361147327249022,
+      "f1": 0.4240887480190174,
+      "roc_auc": 0.5305858280880583,
+      "train_time_s": 5.63,
+      "infer_time_s": 0.3124,
+      "seed": 42,
+      "fold": 1
+    },
+    "timestamp": "2026-06-06T20:14:41.359725"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 42,
+    "fold": 2,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6350837988826815,
+      "precision": 0.4602803738317757,
+      "recall": 0.12320200125078173,
+      "f1": 0.1943759250123335,
+      "roc_auc": 0.5392254460150251,
+      "train_time_s": 5.56,
+      "infer_time_s": 0.3044,
+      "seed": 42,
+      "fold": 2
+    },
+    "timestamp": "2026-06-06T20:14:53.176712"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 42,
+    "fold": 3,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.5958608141914942,
+      "precision": 0.4080578512396694,
+      "recall": 0.24702939337085678,
+      "f1": 0.3077522399688352,
+      "roc_auc": 0.5187154587771754,
+      "train_time_s": 5.61,
+      "infer_time_s": 0.3087,
+      "seed": 42,
+      "fold": 3
+    },
+    "timestamp": "2026-06-06T20:15:05.128475"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 42,
+    "fold": 4,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6372113676731794,
+      "precision": 0.4496894409937888,
+      "recall": 0.23309723116548617,
+      "f1": 0.3070398642917727,
+      "roc_auc": 0.5140776490359931,
+      "train_time_s": 6.13,
+      "infer_time_s": 0.3153,
+      "seed": 42,
+      "fold": 4
+    },
+    "timestamp": "2026-06-06T20:15:17.541649"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 123,
+    "fold": 0,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.5840035746201966,
+      "precision": 0.416362688900469,
+      "recall": 0.518494484101233,
+      "f1": 0.461849710982659,
+      "roc_auc": 0.5671145420958315,
+      "train_time_s": 5.63,
+      "infer_time_s": 0.3084,
+      "seed": 123,
+      "fold": 0
+    },
+    "timestamp": "2026-06-06T20:15:29.503000"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 123,
+    "fold": 1,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.602914798206278,
+      "precision": 0.42533081285444235,
+      "recall": 0.44002607561929596,
+      "f1": 0.4325536686959308,
+      "roc_auc": 0.5269328129497621,
+      "train_time_s": 5.77,
+      "infer_time_s": 0.3149,
+      "seed": 123,
+      "fold": 1
+    },
+    "timestamp": "2026-06-06T20:15:41.652898"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 123,
+    "fold": 2,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.5977653631284916,
+      "precision": 0.3851428571428571,
+      "recall": 0.21075672295184492,
+      "f1": 0.27243330638641877,
+      "roc_auc": 0.5439593678594323,
+      "train_time_s": 5.36,
+      "infer_time_s": 0.2972,
+      "seed": 123,
+      "fold": 2
+    },
+    "timestamp": "2026-06-06T20:15:53.248294"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 123,
+    "fold": 3,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.5960882419831703,
+      "precision": 0.40847983453981385,
+      "recall": 0.24702939337085678,
+      "f1": 0.3078721745908028,
+      "roc_auc": 0.6097176532330562,
+      "train_time_s": 5.4,
+      "infer_time_s": 0.3081,
+      "seed": 123,
+      "fold": 3
+    },
+    "timestamp": "2026-06-06T20:16:04.790861"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 123,
+    "fold": 4,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6674067495559503,
+      "precision": 1.0,
+      "recall": 0.03541532517707663,
+      "f1": 0.06840796019900497,
+      "roc_auc": 0.4743690843991243,
+      "train_time_s": 5.46,
+      "infer_time_s": 0.2991,
+      "seed": 123,
+      "fold": 4
+    },
+    "timestamp": "2026-06-06T20:16:16.328330"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 2026,
+    "fold": 0,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.629579982126899,
+      "precision": 0.4656891495601173,
+      "recall": 0.5152498377676833,
+      "f1": 0.48921749845964263,
+      "roc_auc": 0.598178797148249,
+      "train_time_s": 5.52,
+      "infer_time_s": 0.3047,
+      "seed": 2026,
+      "fold": 0
+    },
+    "timestamp": "2026-06-06T20:16:27.970782"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 2026,
+    "fold": 1,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6047085201793722,
+      "precision": 0.42258282623394183,
+      "recall": 0.4074315514993481,
+      "f1": 0.414868901427149,
+      "roc_auc": 0.5276645744977592,
+      "train_time_s": 5.55,
+      "infer_time_s": 0.3069,
+      "seed": 2026,
+      "fold": 1
+    },
+    "timestamp": "2026-06-06T20:16:39.739325"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 2026,
+    "fold": 2,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.5852513966480447,
+      "precision": 0.4,
+      "recall": 0.3214509068167605,
+      "f1": 0.3564493758668516,
+      "roc_auc": 0.5372633800158478,
+      "train_time_s": 5.64,
+      "infer_time_s": 0.3047,
+      "seed": 2026,
+      "fold": 2
+    },
+    "timestamp": "2026-06-06T20:16:51.501631"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 2026,
+    "fold": 3,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6142824653172617,
+      "precision": 0.4542020774315392,
+      "recall": 0.3008130081300813,
+      "f1": 0.3619262603461249,
+      "roc_auc": 0.6649254962335733,
+      "train_time_s": 5.44,
+      "infer_time_s": 0.3016,
+      "seed": 2026,
+      "fold": 3
+    },
+    "timestamp": "2026-06-06T20:17:03.116193"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 2026,
+    "fold": 4,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6793960923623446,
+      "precision": 0.8811188811188811,
+      "recall": 0.08113329040566646,
+      "f1": 0.14858490566037735,
+      "roc_auc": 0.47277217082709366,
+      "train_time_s": 6.83,
+      "infer_time_s": 0.3267,
+      "seed": 2026,
+      "fold": 4
+    },
+    "timestamp": "2026-06-06T20:17:16.109737"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 7,
+    "fold": 0,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6425379803395889,
+      "precision": 0.481411468178954,
+      "recall": 0.49578195976638545,
+      "f1": 0.4884910485933504,
+      "roc_auc": 0.5717837374124858,
+      "train_time_s": 5.75,
+      "infer_time_s": 0.3088,
+      "seed": 7,
+      "fold": 0
+    },
+    "timestamp": "2026-06-06T20:17:28.292304"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 7,
+    "fold": 1,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6221973094170403,
+      "precision": 0.44679351656095845,
+      "recall": 0.4132985658409387,
+      "f1": 0.42939383677615983,
+      "roc_auc": 0.5314047014537648,
+      "train_time_s": 5.59,
+      "infer_time_s": 0.5074,
+      "seed": 7,
+      "fold": 1
+    },
+    "timestamp": "2026-06-06T20:17:40.388035"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 7,
+    "fold": 2,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6169832402234637,
+      "precision": 0.3741794310722101,
+      "recall": 0.10694183864915573,
+      "f1": 0.16634241245136186,
+      "roc_auc": 0.5302479557372871,
+      "train_time_s": 5.54,
+      "infer_time_s": 0.3098,
+      "seed": 7,
+      "fold": 2
+    },
+    "timestamp": "2026-06-06T20:17:52.363942"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 7,
+    "fold": 3,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6233795769843075,
+      "precision": 0.47528187337380745,
+      "recall": 0.342714196372733,
+      "f1": 0.39825581395348836,
+      "roc_auc": 0.6973764204843896,
+      "train_time_s": 5.55,
+      "infer_time_s": 0.3107,
+      "seed": 7,
+      "fold": 3
+    },
+    "timestamp": "2026-06-06T20:18:04.140765"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 7,
+    "fold": 4,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6623001776198935,
+      "precision": 0.550314465408805,
+      "recall": 0.11268512556342562,
+      "f1": 0.18706574024585784,
+      "roc_auc": 0.49291889878533324,
+      "train_time_s": 5.56,
+      "infer_time_s": 0.3115,
+      "seed": 7,
+      "fold": 4
+    },
+    "timestamp": "2026-06-06T20:18:16.025410"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 999,
+    "fold": 0,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6347184986595175,
+      "precision": 0.47073474470734744,
+      "recall": 0.49059052563270605,
+      "f1": 0.4804575786463298,
+      "roc_auc": 0.584930358945219,
+      "train_time_s": 5.65,
+      "infer_time_s": 0.3037,
+      "seed": 999,
+      "fold": 0
+    },
+    "timestamp": "2026-06-06T20:18:27.970422"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 999,
+    "fold": 1,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.557847533632287,
+      "precision": 0.37599093997734995,
+      "recall": 0.43285528031290743,
+      "f1": 0.4024242424242424,
+      "roc_auc": 0.5224028870326819,
+      "train_time_s": 5.61,
+      "infer_time_s": 0.3169,
+      "seed": 999,
+      "fold": 1
+    },
+    "timestamp": "2026-06-06T20:18:39.905302"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 999,
+    "fold": 2,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6406703910614525,
+      "precision": 0.486404833836858,
+      "recall": 0.10068792995622264,
+      "f1": 0.16683937823834197,
+      "roc_auc": 0.5482138088739398,
+      "train_time_s": 5.46,
+      "infer_time_s": 0.3023,
+      "seed": 999,
+      "fold": 2
+    },
+    "timestamp": "2026-06-06T20:18:51.561005"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 999,
+    "fold": 3,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.5960882419831703,
+      "precision": 0.40960163432073543,
+      "recall": 0.2507817385866166,
+      "f1": 0.3110938712179985,
+      "roc_auc": 0.7347222911388954,
+      "train_time_s": 5.51,
+      "infer_time_s": 0.327,
+      "seed": 999,
+      "fold": 3
+    },
+    "timestamp": "2026-06-06T20:19:03.195093"
+  },
+  {
+    "experiment": "SKAB",
+    "model": "1D-CNN",
+    "seed": 999,
+    "fold": 4,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.6702930728241563,
+      "precision": 1.0,
+      "recall": 0.0437862202189311,
+      "f1": 0.08389882788402221,
+      "roc_auc": 0.49686356006225746,
+      "train_time_s": 5.49,
+      "infer_time_s": 0.3139,
+      "seed": 999,
+      "fold": 4
+    },
+    "timestamp": "2026-06-06T20:19:14.918860"
+  }
+]
