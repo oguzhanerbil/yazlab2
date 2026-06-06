@@ -108,7 +108,7 @@ def plot_automata_state_diagram(
         else:
             dot.view()
         return
-    except ImportError:
+    except Exception:
         pass
 
     # Matplotlib fallback (basit çizim)
