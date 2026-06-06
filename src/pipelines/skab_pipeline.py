@@ -137,10 +137,12 @@ def run_skab_experiment() -> None:
     all_results[model_name] = {sc: [] for sc in scenarios}
 
     for seed in exp_cfg.random_seeds:
+        logger.info(f"Automata Deneyi | Seed: {seed} başlatılıyor...")
         np.random.seed(seed)
         for fold_idx, (train_idx, test_idx) in enumerate(
             skab_kfold_splits(X_raw.values, y_raw.values, groups, n_splits=5)
         ):
+            logger.info(f"Automata | Seed: {seed} | Fold: {fold_idx + 1}/5 çalıştırılıyor...")
             X_tr = X_raw.values[train_idx]
             X_te = X_raw.values[test_idx]
             y_tr = y_raw.values[train_idx]
@@ -179,11 +181,13 @@ def run_skab_experiment() -> None:
     # DL modelleri
     for model_name in ["LSTM", "GRU", "1D-CNN"]:
         all_results[model_name] = {sc: [] for sc in scenarios}
+        logger.info(f"Derin Öğrenme Modeli: {model_name} deneyi başlatılıyor...")
         for seed in exp_cfg.random_seeds:
             np.random.seed(seed)
             for fold_idx, (train_idx, test_idx) in enumerate(
                 skab_kfold_splits(X_raw.values, y_raw.values, groups, n_splits=5)
             ):
+                logger.info(f"DL Model: {model_name} | Seed: {seed} | Fold: {fold_idx + 1}/5 eğitiliyor...")
                 X_tr = X_raw.values[train_idx]
                 X_te = X_raw.values[test_idx]
                 y_tr = y_raw.values[train_idx]
