@@ -72,7 +72,7 @@ def run_tests():
                 "model_2": m2,
                 "statistic": float(stat),
                 "p_value": float(p_val),
-                "significant": p_val < 0.05
+                "significant": bool(p_val < 0.05)
             })
             
     # Sonuçları JSON olarak kaydet
