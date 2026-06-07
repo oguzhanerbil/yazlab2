@@ -203,6 +203,21 @@ class TestProbabilisticAutomata(unittest.TestCase):
         for exp in explanations:
             self.assertIn(exp["decision"], {"normal", "anomaly"})
 
+    def test_path_probability_calculation(self):
+        """Çok adımlı path probability hesaplamasını doğrular."""
+        cfg = self._make_cfg()
+        cfg.path_length = 2
+        automata = ProbabilisticAutomata(cfg)
+        automata.fit(np.random.randn(200))
+        _, explanations = automata.predict(np.random.randn(80))
+        self.assertGreater(len(explanations), 0)
+        first_exp = explanations[0]
+        self.assertEqual(len(first_exp["transitions"]), cfg.path_length)
+        expected_prob = 1.0
+        for t in first_exp["transitions"]:
+            expected_prob *= t["probability"]
+        self.assertAlmostEqual(first_exp["path_probability"], expected_prob, places=5)
+
     def test_spec_example(self):
         """
         Proje dökümantasyonundaki örnek senaryoyu doğrular.

@@ -90,8 +90,12 @@ def run_batadal_experiment() -> dict:
 
                 test_series = X_in.flatten()
                 predictions, explanations = automata.predict(test_series)
-                min_len = min(len(predictions), len(y_test))
-                metrics = compute_metrics(y_test[:min_len], predictions[:min_len])
+                cfg = config.automata
+                offset = cfg.window_size - 1 + getattr(cfg, "path_length", 2)
+                y_true = y_test[offset:]
+                y_pred = predictions
+                min_len = min(len(y_pred), len(y_true))
+                metrics = compute_metrics(y_true[:min_len], y_pred[:min_len])
                 metrics["seed"] = seed
                 metrics["n_states"] = automata.get_state_count()
                 metrics["n_transitions"] = automata.get_transition_density()
@@ -127,7 +131,10 @@ def run_batadal_experiment() -> dict:
                 logger.info(f"DL Model (BATADAL): {model_name} | Seed: {seed} eğitiliyor...")
                 np.random.seed(seed)
 
-                prep = Preprocessor(config.preprocessing)
+                from copy import deepcopy
+                dl_prep_cfg = deepcopy(config.preprocessing)
+                dl_prep_cfg.pca_n_components = None  # Disable PCA for DL models to retain full features!
+                prep = Preprocessor(dl_prep_cfg)
                 X_tr_p = prep.fit_transform(pd.DataFrame(X_train_raw))
                 X_val_p = prep.transform(pd.DataFrame(X_val_raw))
                 X_te_p = prep.transform(pd.DataFrame(X_test_raw))
@@ -151,8 +158,17 @@ def run_batadal_experiment() -> dict:
                     input_shape = (X_tr_seq.shape[1], X_tr_seq.shape[2])
                     model.build(input_shape, seed=seed)
 
+                    # Calculate class weights for BATADAL imbalance mitigation
+                    neg_count = np.sum(y_tr_seq == 0)
+                    pos_count = np.sum(y_tr_seq == 1)
+                    total = len(y_tr_seq)
+                    class_weight = {
+                        0: (total / (2.0 * neg_count)) if neg_count > 0 else 1.0,
+                        1: (total / (2.0 * pos_count)) if pos_count > 0 else 1.0
+                    }
+
                     t0 = time.time()
-                    model.fit(X_tr_seq, y_tr_seq, X_val_seq, y_val_seq)
+                    model.fit(X_tr_seq, y_tr_seq, X_val_seq, y_val_seq, class_weight=class_weight)
                     train_time = time.time() - t0
 
                     t1 = time.time()

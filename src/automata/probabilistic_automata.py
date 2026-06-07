@@ -62,9 +62,9 @@ class ProbabilisticAutomata:
         return self
 
     def _extract_patterns(self, series: np.ndarray) -> List[str]:
-        """Sliding window ile SAX pattern'larını çıkarır."""
+        """Sliding window ile SAX pattern'larını çıkarır (adım=1 ile overlapping)."""
         patterns = []
-        step = self._cfg.window_size  # non-overlapping
+        step = 1  # Overlapping sliding window (step=1) for continuous step-level predictions
         for start in range(0, len(series) - self._cfg.window_size + 1, step):
             window = series[start: start + self._cfg.window_size]
             paa_vals = self._paa.transform(window)
@@ -96,13 +96,17 @@ class ProbabilisticAutomata:
         predictions = []
         explanations = []
 
-        for t, (src, dst) in enumerate(zip(patterns[:-1], patterns[1:])):
-            explanation, is_anomaly = self._evaluate_transition(t, src, dst)
+        path_len = getattr(self._cfg, "path_length", 2)
+        if len(patterns) <= path_len:
+            path_len = max(1, len(patterns) - 1)
+
+        for i in range(len(patterns) - path_len):
+            sub_patterns = patterns[i : i + path_len + 1]
+            explanation, is_anomaly = self._evaluate_path(i, sub_patterns)
             predictions.append(int(is_anomaly))
             explanations.append(explanation)
 
-        # Son pattern'ın tek başına değerlendirmesi
-        if patterns:
+        if not predictions and patterns:
             last = patterns[-1]
             explanation, is_anomaly = self._evaluate_single(len(patterns) - 1, last)
             predictions.append(int(is_anomaly))
@@ -110,28 +114,47 @@ class ProbabilisticAutomata:
 
         return np.array(predictions), explanations
 
-    def _evaluate_transition(
-        self, t: int, src: str, dst: str
-    ) -> Tuple[dict, bool]:
-        """İki ardışık durum geçişini değerlendirir."""
-        src_resolved, src_status, src_mapped, src_dist = self._resolve_pattern(src)
-        dst_resolved, dst_status, dst_mapped, dst_dist = self._resolve_pattern(dst)
+    def _evaluate_path(self, i: int, sub_patterns: List[str]) -> Tuple[dict, bool]:
+        """Çok adımlı geçiş yolunu değerlendirir."""
+        # sub_patterns: [S_i, S_{i+1}, ..., S_{i+k}]
+        prev_state = sub_patterns[0]
+        incoming_pattern = sub_patterns[1]
 
-        prob = self._get_transition_prob(src_resolved, dst_resolved)
-        path_prob = prob
+        resolved_states = []
+        statuses = []
+        mapped_states = []
+        distances = []
+
+        for p in sub_patterns:
+            res, status, mapped, dist = self._resolve_pattern(p)
+            resolved_states.append(res)
+            statuses.append(status)
+            mapped_states.append(mapped)
+            distances.append(dist)
+
+        transitions_info = []
+        path_prob = 1.0
+
+        for j in range(len(sub_patterns) - 1):
+            src = resolved_states[j]
+            dst = resolved_states[j+1]
+            prob = self._get_transition_prob(src, dst)
+            path_prob *= prob
+            transitions_info.append((src, dst, prob))
+
         is_anomaly = path_prob < self._cfg.anomaly_threshold
 
         explanation = self._build_explanation(
-            time_step=t,
-            prev_state=src,
-            incoming_pattern=dst,
-            src_status=src_status,
-            src_mapped=src_mapped,
-            src_dist=src_dist,
-            dst_status=dst_status,
-            dst_mapped=dst_mapped,
-            dst_dist=dst_dist,
-            transitions=[(src_resolved, dst_resolved, prob)],
+            time_step=i,
+            prev_state=prev_state,
+            incoming_pattern=incoming_pattern,
+            src_status=statuses[0],
+            src_mapped=mapped_states[0],
+            src_dist=distances[0],
+            dst_status=statuses[1],
+            dst_mapped=mapped_states[1],
+            dst_dist=distances[1],
+            transitions=transitions_info,
             path_probability=path_prob,
             is_anomaly=is_anomaly,
         )
@@ -141,7 +164,6 @@ class ProbabilisticAutomata:
         """Tek pattern'ı değerlendirir (son adım için)."""
         resolved, status, mapped, dist = self._resolve_pattern(pattern)
         is_seen = status == "seen"
-        # Görülmemiş pattern → anomali adayı
         prob = 0.5 if is_seen else 0.0
         is_anomaly = not is_seen or prob < self._cfg.anomaly_threshold
 

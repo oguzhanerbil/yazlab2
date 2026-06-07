@@ -37,6 +37,7 @@ class AutomataConfig:
     # Sabit parametreler (karşılaştırma için)
     window_size: int = 4
     alphabet_size: int = 3
+    path_length: int = 2
 
     # Parametre varyasyonu (duyarlılık analizi)
     window_sizes: List[int] = field(default_factory=lambda: [3, 4, 5, 6])

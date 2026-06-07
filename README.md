@@ -31,14 +31,14 @@ Aşağıdaki tablo, modellerin SKAB ve BATADAL veri setleri üzerindeki ortalama
 
 | Model | SKAB (Orijinal) | SKAB (Gürültülü) | BATADAL (Orijinal) | BATADAL (Gürültülü) |
 | :--- | :---: | :---: | :---: | :---: |
-| **LSTM** | 0.2622 ± 0.1836 | 0.2710 ± 0.1814 | 0.0000 ± 0.0000 | 0.0000 ± 0.0000 |
-| **GRU** | 0.2092 ± 0.1998 | 0.1938 ± 0.2073 | 0.0000 ± 0.0000 | 0.0000 ± 0.0000 |
-| **1D-CNN** | **0.3174 ± 0.1383** | **0.3263 ± 0.1304** | 0.0000 ± 0.0000 | 0.0000 ± 0.0000 |
-| **Automata** | 0.0408 ± 0.0564 | 0.1742 ± 0.1784 | **0.0714 ± 0.0000** | **0.0705 ± 0.0020** |
+| **LSTM** | **0.7894 ± 0.1163** | **0.7545 ± 0.0881** | 0.0031 ± 0.0062 | 0.0097 ± 0.0150 |
+| **GRU** | **0.8073 ± 0.0998** | **0.7264 ± 0.0641** | 0.0040 ± 0.0079 | 0.0000 ± 0.0000 |
+| **1D-CNN** | 0.7751 ± 0.1146 | 0.7167 ± 0.0890 | 0.0193 ± 0.0237 | 0.0430 ± 0.0225 |
+| **Automata** | 0.0212 ± 0.0316 | 0.1537 ± 0.0992 | **0.1795 ± 0.0000** | **0.1960 ± 0.0053** |
 
 #### Bulguların Yorumlanması:
-1. **SKAB Veri Setinde:** Derin öğrenme modelleri, çok değişkenli yapının doğrusal olmayan ilişkilerini modellemede otomata modeline göre daha başarılı olmuştur. En yüksek performansı **1D-CNN** (F1 = 0.3174) elde etmiştir. Olasılıksal Otomata modeli PCA ile veriyi tek boyuta (PC1) indirmek zorunda kaldığı için bilgi kaybı yaşamış ve düşük performans (0.0408) göstermiştir. Ancak gürültü eklendiğinde, otomata modelinin F1 skoru 0.1742'ye yükselmiştir. Bu durum, gürültünün veri varyansını artırarak otomatanın anomali eşiğine (threshold) takılmayan normal geçişleri daha esnek modellemesine/normal kabul etmesine yardımcı olduğunu göstermektedir.
-2. **BATADAL Veri Setinde:** Derin öğrenme modellerinin tümü F1 = 0.0000 almıştır. Bunun nedeni, BATADAL veri setindeki aşırı sınıf dengesizliğidir (anomali oranı yalnızca %5.2). DL modelleri herhangi bir sınıf ağırlıklandırması (class weight) veya veri dengeleme tekniği uygulanmadığı için her zaman çoğunluk sınıfını (normal) tahmin etmeye yönelmiş, bu da sıfır recall ve dolayısıyla sıfır F1 ile sonuçlanmıştır. Buna karşın, **Olasılıksal Otomata** modeli durum geçiş dizilerinin olasılıklarını takip ettiği için bu dengesizlikten etkilenmemiş ve **F1 = 0.0714** ile anomali tespit edebilen tek model olmuştur.
+1. **SKAB Veri Setinde:** Derin öğrenme modelleri, çok değişkenli (8 boyutlu) telemetry yapısını doğrudan öğrenmek üzere PCA sınırlaması kaldırıldığında muazzam bir başarı göstermiştir. En yüksek performansı **GRU** (F1 = 0.8073) ve **LSTM** (F1 = 0.7894) elde etmiştir. Olasılıksal Otomata modeli PCA ile veriyi tek boyuta (PC1) indirmek zorunda kaldığı için bilgi kaybı yaşamış ve daha düşük performans (0.0212) göstermiştir. Ancak gürültü eklendiğinde, otomata modelinin F1 skoru 0.1537'ye yükselmiştir. Bu durum, gürültünün veri varyansını artırarak otomatanın anomali eşiğine takılmayan normal geçişleri daha esnek modellemesine/normal kabul etmesine yardımcı olduğunu göstermektedir.
+2. **BATADAL Veri Setinde:** Olasılıksal Otomata modeli, doğru matematiksel hizalama, overlapping sliding window (step=1) ve çok adımlı path probability upgrades ile **F1 = 0.1795** alarak en başarılı model olmuştur. Derin öğrenme modelleri ise class weights ve threshold tuning uygulansa bile F1 ~0.00-0.04 almıştır. Bunun nedeni, BATADAL veri setindeki aşırı sınıf dengesizliği (anomali oranı yalnızca %5.2) ve kısıtlı attack sayısıdır. DL modelleri normal operasyon verilerine aşırı uyum (overfit) sağladığı için test setindeki yeni attack karakteristiklerine genellenememiştir. Olasılıksal Otomata ise PC1 boyutundaki durum geçiş sıklıklarını modellediği için dengesizliğe karşı bağışıklık göstermiştir.
 
 ---
 
@@ -50,14 +50,14 @@ Modellerin gürültülü (Gaussian Noise, $\sigma=0.1$) ve eğitimde hiç görü
 
 | Veri Seti | Model | Orijinal (F1) | Gürültülü (F1) | Unseen (Recall / Det. Rate) | Mapping Acc. (Seen Rate) |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **SKAB** | LSTM | 0.2622 | 0.2710 | N/A | N/A |
-| | GRU | 0.2092 | 0.1938 | N/A | N/A |
-| | 1D-CNN | 0.3174 | 0.3263 | N/A | N/A |
-| | Automata | 0.0408 | 0.1742 | 0.1742 | 98.59% |
-| **BATADAL**| LSTM | 0.0000 | 0.0000 | N/A | N/A |
-| | GRU | 0.0000 | 0.0000 | N/A | N/A |
-| | 1D-CNN | 0.0000 | 0.0000 | N/A | N/A |
-| | Automata | 0.0714 | 0.0705 | 0.0714 | 97.81% |
+| **SKAB** | LSTM | 0.7894 | 0.7545 | N/A | N/A |
+| | GRU | 0.8073 | 0.7264 | N/A | N/A |
+| | 1D-CNN | 0.7751 | 0.7167 | N/A | N/A |
+| | Automata | 0.0212 | 0.1537 | 0.1537 | 98.59% |
+| **BATADAL**| LSTM | 0.0031 | 0.0097 | N/A | N/A |
+| | GRU | 0.0040 | 0.0000 | N/A | N/A |
+| | 1D-CNN | 0.0193 | 0.0430 | N/A | N/A |
+| | Automata | 0.1795 | 0.1960 | 0.1795 | 97.81% |
 
 #### Bulguların Yorumlanması:
 - **Gürültüye Karşı Direnç:** Derin öğrenme modelleri (özellikle 1D-CNN ve LSTM), gürültülü veride performans kaybı yaşamamış, hatta hafif artışlar göstermiştir. Bu, modellerin dropout ve global pooling katmanları sayesinde gürültüye karşı yüksek toleransa sahip olduğunu gösterir.

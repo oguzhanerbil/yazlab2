@@ -79,12 +79,29 @@ class CNNModel(BaseModel):
             validation_data=validation_data,
             callbacks=callbacks,
             verbose=0,
+            **kwargs,
         )
+
+        # Threshold Tuning to maximize F1-score on validation set (or training set if no val)
+        val_proba = self.predict_proba(X_val) if X_val is not None else self.predict_proba(X_train)
+        y_val_target = y_val if y_val is not None else y_train
+        best_thresh = 0.5
+        best_f1 = -1.0
+        from sklearn.metrics import f1_score
+        for thresh in np.linspace(0.01, 0.99, 99):
+            preds = (val_proba >= thresh).astype(int)
+            f1 = f1_score(y_val_target, preds, zero_division=0)
+            if f1 > best_f1:
+                best_f1 = f1
+                best_thresh = thresh
+        self.threshold = best_thresh
+
         return history.history
 
     def predict(self, X: np.ndarray) -> np.ndarray:
         proba = self.predict_proba(X)
-        return (proba >= 0.5).astype(int)
+        thresh = getattr(self, "threshold", 0.5)
+        return (proba >= thresh).astype(int)
 
     def predict_proba(self, X: np.ndarray) -> np.ndarray:
         return self._model.predict(X, verbose=0).flatten()

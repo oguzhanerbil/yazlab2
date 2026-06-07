@@ -5,15 +5,15 @@
     "seed": 42,
     "scenario": "original",
     "metrics": {
-      "accuracy": 0.37799043062200954,
-      "precision": 0.03759398496240601,
-      "recall": 0.7142857142857143,
-      "f1": 0.07142857142857142,
+      "accuracy": 0.7689530685920578,
+      "precision": 0.13636363636363635,
+      "recall": 0.2625,
+      "f1": 0.1794871794871795,
       "seed": 42,
-      "n_states": 53,
-      "n_transitions": 277
+      "n_states": 63,
+      "n_transitions": 137
     },
-    "timestamp": "2026-06-07T00:52:36.871594"
+    "timestamp": "2026-06-07T15:58:47.584633"
   },
   {
     "experiment": "BATADAL",
@@ -21,15 +21,15 @@
     "seed": 42,
     "scenario": "noise",
     "metrics": {
-      "accuracy": 0.39712918660287083,
-      "precision": 0.03875968992248062,
-      "recall": 0.7142857142857143,
-      "f1": 0.07352941176470588,
+      "accuracy": 0.7701564380264742,
+      "precision": 0.14193548387096774,
+      "recall": 0.275,
+      "f1": 0.18723404255319148,
       "seed": 42,
-      "n_states": 53,
-      "n_transitions": 277
+      "n_states": 63,
+      "n_transitions": 137
     },
-    "timestamp": "2026-06-07T00:52:36.880220"
+    "timestamp": "2026-06-07T15:58:47.607779"
   },
   {
     "experiment": "BATADAL",
@@ -37,18 +37,18 @@
     "seed": 42,
     "scenario": "unseen",
     "metrics": {
-      "accuracy": 0.37799043062200954,
-      "precision": 0.03759398496240601,
-      "recall": 0.7142857142857143,
-      "f1": 0.07142857142857142,
+      "accuracy": 0.7689530685920578,
+      "precision": 0.13636363636363635,
+      "recall": 0.2625,
+      "f1": 0.1794871794871795,
       "seed": 42,
-      "n_states": 53,
-      "n_transitions": 277,
-      "unseen_rate": 0.0287,
-      "det_rate": 0.7142857142857143,
-      "map_acc": 0.9713
+      "n_states": 63,
+      "n_transitions": 137,
+      "unseen_rate": 0.006,
+      "det_rate": 0.2625,
+      "map_acc": 0.994
     },
-    "timestamp": "2026-06-07T00:52:36.888294"
+    "timestamp": "2026-06-07T15:58:47.631544"
   },
   {
     "experiment": "BATADAL",
@@ -56,15 +56,15 @@
     "seed": 123,
     "scenario": "original",
     "metrics": {
-      "accuracy": 0.37799043062200954,
-      "precision": 0.03759398496240601,
-      "recall": 0.7142857142857143,
-      "f1": 0.07142857142857142,
+      "accuracy": 0.7689530685920578,
+      "precision": 0.13636363636363635,
+      "recall": 0.2625,
+      "f1": 0.1794871794871795,
       "seed": 123,
-      "n_states": 53,
-      "n_transitions": 277
+      "n_states": 63,
+      "n_transitions": 137
     },
-    "timestamp": "2026-06-07T00:52:36.967958"
+    "timestamp": "2026-06-07T15:58:47.759532"
   },
   {
     "experiment": "BATADAL",
@@ -72,15 +72,15 @@
     "seed": 123,
     "scenario": "noise",
     "metrics": {
-      "accuracy": 0.3397129186602871,
-      "precision": 0.03546099290780142,
-      "recall": 0.7142857142857143,
-      "f1": 0.06756756756756757,
+      "accuracy": 0.7677496991576414,
+      "precision": 0.14906832298136646,
+      "recall": 0.3,
+      "f1": 0.1991701244813278,
       "seed": 123,
-      "n_states": 53,
-      "n_transitions": 277
+      "n_states": 63,
+      "n_transitions": 137
     },
-    "timestamp": "2026-06-07T00:52:36.976465"
+    "timestamp": "2026-06-07T15:58:47.782417"
   },
   {
     "experiment": "BATADAL",
@@ -88,18 +88,18 @@
     "seed": 123,
     "scenario": "unseen",
     "metrics": {
-      "accuracy": 0.37799043062200954,
-      "precision": 0.03759398496240601,
-      "recall": 0.7142857142857143,
-      "f1": 0.07142857142857142,
+      "accuracy": 0.7689530685920578,
+      "precision": 0.13636363636363635,
+      "recall": 0.2625,
+      "f1": 0.1794871794871795,
       "seed": 123,
-      "n_states": 53,
-      "n_transitions": 277,
-      "unseen_rate": 0.0287,
-      "det_rate": 0.7142857142857143,
-      "map_acc": 0.9713
+      "n_states": 63,
+      "n_transitions": 137,
+      "unseen_rate": 0.006,
+      "det_rate": 0.2625,
+      "map_acc": 0.994
     },
-    "timestamp": "2026-06-07T00:52:36.984505"
+    "timestamp": "2026-06-07T15:58:47.805031"
   },
   {
     "experiment": "BATADAL",
@@ -107,15 +107,15 @@
     "seed": 2026,
     "scenario": "original",
     "metrics": {
-      "accuracy": 0.37799043062200954,
-      "precision": 0.03759398496240601,
-      "recall": 0.7142857142857143,
-      "f1": 0.07142857142857142,
+      "accuracy": 0.7689530685920578,
+      "precision": 0.13636363636363635,
+      "recall": 0.2625,
+      "f1": 0.1794871794871795,
       "seed": 2026,
-      "n_states": 53,
-      "n_transitions": 277
+      "n_states": 63,
+      "n_transitions": 137
     },
-    "timestamp": "2026-06-07T00:52:37.061572"
+    "timestamp": "2026-06-07T15:58:47.932016"
   },
   {
     "experiment": "BATADAL",
@@ -123,15 +123,15 @@
     "seed": 2026,
     "scenario": "noise",
     "metrics": {
-      "accuracy": 0.36363636363636365,
-      "precision": 0.03676470588235294,
-      "recall": 0.7142857142857143,
-      "f1": 0.06993006993006994,
+      "accuracy": 0.7617328519855595,
+      "precision": 0.1488095238095238,
+      "recall": 0.3125,
+      "f1": 0.20161290322580644,
       "seed": 2026,
-      "n_states": 53,
-      "n_transitions": 277
+      "n_states": 63,
+      "n_transitions": 137
     },
-    "timestamp": "2026-06-07T00:52:37.069662"
+    "timestamp": "2026-06-07T15:58:47.957200"
   },
   {
     "experiment": "BATADAL",
@@ -139,18 +139,18 @@
     "seed": 2026,
     "scenario": "unseen",
     "metrics": {
-      "accuracy": 0.37799043062200954,
-      "precision": 0.03759398496240601,
-      "recall": 0.7142857142857143,
-      "f1": 0.07142857142857142,
+      "accuracy": 0.7689530685920578,
+      "precision": 0.13636363636363635,
+      "recall": 0.2625,
+      "f1": 0.1794871794871795,
       "seed": 2026,
-      "n_states": 53,
-      "n_transitions": 277,
-      "unseen_rate": 0.0287,
-      "det_rate": 0.7142857142857143,
-      "map_acc": 0.9713
+      "n_states": 63,
+      "n_transitions": 137,
+      "unseen_rate": 0.006,
+      "det_rate": 0.2625,
+      "map_acc": 0.994
     },
-    "timestamp": "2026-06-07T00:52:37.078306"
+    "timestamp": "2026-06-07T15:58:47.980013"
   },
   {
     "experiment": "BATADAL",
@@ -158,15 +158,15 @@
     "seed": 7,
     "scenario": "original",
     "metrics": {
-      "accuracy": 0.37799043062200954,
-      "precision": 0.03759398496240601,
-      "recall": 0.7142857142857143,
-      "f1": 0.07142857142857142,
+      "accuracy": 0.7689530685920578,
+      "precision": 0.13636363636363635,
+      "recall": 0.2625,
+      "f1": 0.1794871794871795,
       "seed": 7,
-      "n_states": 53,
-      "n_transitions": 277
+      "n_states": 63,
+      "n_transitions": 137
     },
-    "timestamp": "2026-06-07T00:52:37.158322"
+    "timestamp": "2026-06-07T15:58:48.108533"
   },
   {
     "experiment": "BATADAL",
@@ -174,15 +174,15 @@
     "seed": 7,
     "scenario": "noise",
     "metrics": {
-      "accuracy": 0.37799043062200954,
-      "precision": 0.03759398496240601,
-      "recall": 0.7142857142857143,
-      "f1": 0.07142857142857142,
+      "accuracy": 0.7581227436823105,
+      "precision": 0.14201183431952663,
+      "recall": 0.3,
+      "f1": 0.1927710843373494,
       "seed": 7,
-      "n_states": 53,
-      "n_transitions": 277
+      "n_states": 63,
+      "n_transitions": 137
     },
-    "timestamp": "2026-06-07T00:52:37.167507"
+    "timestamp": "2026-06-07T15:58:48.132511"
   },
   {
     "experiment": "BATADAL",
@@ -190,18 +190,18 @@
     "seed": 7,
     "scenario": "unseen",
     "metrics": {
-      "accuracy": 0.37799043062200954,
-      "precision": 0.03759398496240601,
-      "recall": 0.7142857142857143,
-      "f1": 0.07142857142857142,
+      "accuracy": 0.7689530685920578,
+      "precision": 0.13636363636363635,
+      "recall": 0.2625,
+      "f1": 0.1794871794871795,
       "seed": 7,
-      "n_states": 53,
-      "n_transitions": 277,
-      "unseen_rate": 0.0287,
-      "det_rate": 0.7142857142857143,
-      "map_acc": 0.9713
+      "n_states": 63,
+      "n_transitions": 137,
+      "unseen_rate": 0.006,
+      "det_rate": 0.2625,
+      "map_acc": 0.994
     },
-    "timestamp": "2026-06-07T00:52:37.175943"
+    "timestamp": "2026-06-07T15:58:48.156461"
   },
   {
     "experiment": "BATADAL",
@@ -209,15 +209,15 @@
     "seed": 999,
     "scenario": "original",
     "metrics": {
-      "accuracy": 0.37799043062200954,
-      "precision": 0.03759398496240601,
-      "recall": 0.7142857142857143,
-      "f1": 0.07142857142857142,
+      "accuracy": 0.7689530685920578,
+      "precision": 0.13636363636363635,
+      "recall": 0.2625,
+      "f1": 0.1794871794871795,
       "seed": 999,
-      "n_states": 53,
-      "n_transitions": 277
+      "n_states": 63,
+      "n_transitions": 137
     },
-    "timestamp": "2026-06-07T00:52:37.258188"
+    "timestamp": "2026-06-07T15:58:48.281799"
   },
   {
     "experiment": "BATADAL",
@@ -225,15 +225,15 @@
     "seed": 999,
     "scenario": "noise",
     "metrics": {
-      "accuracy": 0.36363636363636365,
-      "precision": 0.03676470588235294,
-      "recall": 0.7142857142857143,
-      "f1": 0.06993006993006994,
+      "accuracy": 0.7677496991576414,
+      "precision": 0.14906832298136646,
+      "recall": 0.3,
+      "f1": 0.1991701244813278,
       "seed": 999,
-      "n_states": 53,
-      "n_transitions": 277
+      "n_states": 63,
+      "n_transitions": 137
     },
-    "timestamp": "2026-06-07T00:52:37.267177"
+    "timestamp": "2026-06-07T15:58:48.302327"
   },
   {
     "experiment": "BATADAL",
@@ -241,18 +241,18 @@
     "seed": 999,
     "scenario": "unseen",
     "metrics": {
-      "accuracy": 0.37799043062200954,
-      "precision": 0.03759398496240601,
-      "recall": 0.7142857142857143,
-      "f1": 0.07142857142857142,
+      "accuracy": 0.7689530685920578,
+      "precision": 0.13636363636363635,
+      "recall": 0.2625,
+      "f1": 0.1794871794871795,
       "seed": 999,
-      "n_states": 53,
-      "n_transitions": 277,
-      "unseen_rate": 0.0287,
-      "det_rate": 0.7142857142857143,
-      "map_acc": 0.9713
+      "n_states": 63,
+      "n_transitions": 137,
+      "unseen_rate": 0.006,
+      "det_rate": 0.2625,
+      "map_acc": 0.994
     },
-    "timestamp": "2026-06-07T00:52:37.275708"
+    "timestamp": "2026-06-07T15:58:48.324977"
   },
   {
     "experiment": "BATADAL",
@@ -260,16 +260,16 @@
     "seed": 42,
     "scenario": "original",
     "metrics": {
-      "accuracy": 0.900497512437811,
+      "accuracy": 0.7699004975124378,
       "precision": 0.0,
       "recall": 0.0,
       "f1": 0.0,
-      "roc_auc": 0.8642265193370166,
+      "roc_auc": 0.05830455801104972,
       "seed": 42,
-      "train_time_s": 7.5,
-      "infer_time_s": 0.2963
+      "train_time_s": 6.32,
+      "infer_time_s": 0.189
     },
-    "timestamp": "2026-06-07T00:52:47.696977"
+    "timestamp": "2026-06-07T15:58:57.013963"
   },
   {
     "experiment": "BATADAL",
@@ -277,16 +277,16 @@
     "seed": 42,
     "scenario": "noise",
     "metrics": {
-      "accuracy": 0.900497512437811,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "roc_auc": 0.6024516574585635,
+      "accuracy": 0.753731343283582,
+      "precision": 0.031746031746031744,
+      "recall": 0.05,
+      "f1": 0.038834951456310676,
+      "roc_auc": 0.3193197513812155,
       "seed": 42,
-      "train_time_s": 14.02,
-      "infer_time_s": 0.3703
+      "train_time_s": 4.23,
+      "infer_time_s": 0.1729
     },
-    "timestamp": "2026-06-07T00:53:02.123851"
+    "timestamp": "2026-06-07T15:59:01.460457"
   },
   {
     "experiment": "BATADAL",
@@ -294,16 +294,16 @@
     "seed": 123,
     "scenario": "original",
     "metrics": {
-      "accuracy": 0.900497512437811,
+      "accuracy": 0.8743781094527363,
       "precision": 0.0,
       "recall": 0.0,
       "f1": 0.0,
-      "roc_auc": 0.7171788674033149,
+      "roc_auc": 0.18775897790055243,
       "seed": 123,
-      "train_time_s": 4.33,
-      "infer_time_s": 0.3011
+      "train_time_s": 4.56,
+      "infer_time_s": 0.2889
     },
-    "timestamp": "2026-06-07T00:53:06.857254"
+    "timestamp": "2026-06-07T15:59:06.425471"
   },
   {
     "experiment": "BATADAL",
@@ -311,16 +311,16 @@
     "seed": 123,
     "scenario": "noise",
     "metrics": {
-      "accuracy": 0.900497512437811,
+      "accuracy": 0.7860696517412935,
       "precision": 0.0,
       "recall": 0.0,
       "f1": 0.0,
-      "roc_auc": 0.8654868784530387,
+      "roc_auc": 0.06807665745856355,
       "seed": 123,
-      "train_time_s": 4.21,
-      "infer_time_s": 0.3069
+      "train_time_s": 5.87,
+      "infer_time_s": 0.1709
     },
-    "timestamp": "2026-06-07T00:53:11.413663"
+    "timestamp": "2026-06-07T15:59:12.510968"
   },
   {
     "experiment": "BATADAL",
@@ -328,16 +328,16 @@
     "seed": 2026,
     "scenario": "original",
     "metrics": {
-      "accuracy": 0.900497512437811,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "roc_auc": 0.8994129834254144,
+      "accuracy": 0.6853233830845771,
+      "precision": 0.011299435028248588,
+      "recall": 0.025,
+      "f1": 0.01556420233463035,
+      "roc_auc": 0.10804558011049725,
       "seed": 2026,
-      "train_time_s": 7.69,
-      "infer_time_s": 0.3102
+      "train_time_s": 5.0,
+      "infer_time_s": 0.1725
     },
-    "timestamp": "2026-06-07T00:53:19.520120"
+    "timestamp": "2026-06-07T15:59:17.787447"
   },
   {
     "experiment": "BATADAL",
@@ -345,169 +345,169 @@
     "seed": 2026,
     "scenario": "noise",
     "metrics": {
-      "accuracy": 0.900497512437811,
+      "accuracy": 0.8308457711442786,
       "precision": 0.0,
       "recall": 0.0,
       "f1": 0.0,
-      "roc_auc": 0.6489209254143646,
-      "seed": 2026,
-      "train_time_s": 22.87,
-      "infer_time_s": 0.3383
-    },
-    "timestamp": "2026-06-07T00:53:42.763959"
-  },
-  {
-    "experiment": "BATADAL",
-    "model": "LSTM",
-    "seed": 7,
-    "scenario": "original",
-    "metrics": {
-      "accuracy": 0.900497512437811,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "roc_auc": 0.8830628453038672,
-      "seed": 7,
-      "train_time_s": 4.87,
-      "infer_time_s": 0.3108
-    },
-    "timestamp": "2026-06-07T00:53:48.039416"
-  },
-  {
-    "experiment": "BATADAL",
-    "model": "LSTM",
-    "seed": 7,
-    "scenario": "noise",
-    "metrics": {
-      "accuracy": 0.900497512437811,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "roc_auc": 0.8771063535911602,
-      "seed": 7,
-      "train_time_s": 4.42,
-      "infer_time_s": 0.3555
-    },
-    "timestamp": "2026-06-07T00:53:52.853422"
-  },
-  {
-    "experiment": "BATADAL",
-    "model": "LSTM",
-    "seed": 999,
-    "scenario": "original",
-    "metrics": {
-      "accuracy": 0.900497512437811,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "roc_auc": 0.748135359116022,
-      "seed": 999,
-      "train_time_s": 6.28,
-      "infer_time_s": 0.3003
-    },
-    "timestamp": "2026-06-07T00:53:59.551846"
-  },
-  {
-    "experiment": "BATADAL",
-    "model": "LSTM",
-    "seed": 999,
-    "scenario": "noise",
-    "metrics": {
-      "accuracy": 0.900497512437811,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "roc_auc": 0.8062672651933702,
-      "seed": 999,
-      "train_time_s": 4.01,
-      "infer_time_s": 0.3209
-    },
-    "timestamp": "2026-06-07T00:54:03.922177"
-  },
-  {
-    "experiment": "BATADAL",
-    "model": "GRU",
-    "seed": 42,
-    "scenario": "original",
-    "metrics": {
-      "accuracy": 0.900497512437811,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "roc_auc": 0.7516229281767957,
-      "seed": 42,
-      "train_time_s": 9.32,
-      "infer_time_s": 0.38
-    },
-    "timestamp": "2026-06-07T00:54:13.715011"
-  },
-  {
-    "experiment": "BATADAL",
-    "model": "GRU",
-    "seed": 42,
-    "scenario": "noise",
-    "metrics": {
-      "accuracy": 0.900497512437811,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "roc_auc": 0.8216850828729282,
-      "seed": 42,
-      "train_time_s": 5.04,
-      "infer_time_s": 0.3215
-    },
-    "timestamp": "2026-06-07T00:54:19.115488"
-  },
-  {
-    "experiment": "BATADAL",
-    "model": "GRU",
-    "seed": 123,
-    "scenario": "original",
-    "metrics": {
-      "accuracy": 0.900497512437811,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "roc_auc": 0.680507596685083,
-      "seed": 123,
-      "train_time_s": 5.65,
-      "infer_time_s": 0.4047
-    },
-    "timestamp": "2026-06-07T00:54:25.273450"
-  },
-  {
-    "experiment": "BATADAL",
-    "model": "GRU",
-    "seed": 123,
-    "scenario": "noise",
-    "metrics": {
-      "accuracy": 0.900497512437811,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "roc_auc": 0.7517610497237569,
-      "seed": 123,
-      "train_time_s": 6.42,
-      "infer_time_s": 0.3512
-    },
-    "timestamp": "2026-06-07T00:54:32.087542"
-  },
-  {
-    "experiment": "BATADAL",
-    "model": "GRU",
-    "seed": 2026,
-    "scenario": "original",
-    "metrics": {
-      "accuracy": 0.900497512437811,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "roc_auc": 0.8245511049723756,
+      "roc_auc": 0.11505524861878455,
       "seed": 2026,
       "train_time_s": 5.39,
-      "infer_time_s": 0.3437
+      "infer_time_s": 0.1717
     },
-    "timestamp": "2026-06-07T00:54:37.933599"
+    "timestamp": "2026-06-07T15:59:23.389512"
+  },
+  {
+    "experiment": "BATADAL",
+    "model": "LSTM",
+    "seed": 7,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.822139303482587,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.0862396408839779,
+      "seed": 7,
+      "train_time_s": 5.45,
+      "infer_time_s": 0.3208
+    },
+    "timestamp": "2026-06-07T15:59:29.268641"
+  },
+  {
+    "experiment": "BATADAL",
+    "model": "LSTM",
+    "seed": 7,
+    "scenario": "noise",
+    "metrics": {
+      "accuracy": 0.8731343283582089,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.09254143646408841,
+      "seed": 7,
+      "train_time_s": 4.86,
+      "infer_time_s": 0.1736
+    },
+    "timestamp": "2026-06-07T15:59:34.349284"
+  },
+  {
+    "experiment": "BATADAL",
+    "model": "LSTM",
+    "seed": 999,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.8942786069651741,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.05195096685082873,
+      "seed": 999,
+      "train_time_s": 5.4,
+      "infer_time_s": 0.173
+    },
+    "timestamp": "2026-06-07T15:59:40.025431"
+  },
+  {
+    "experiment": "BATADAL",
+    "model": "LSTM",
+    "seed": 999,
+    "scenario": "noise",
+    "metrics": {
+      "accuracy": 0.7437810945273632,
+      "precision": 0.0078125,
+      "recall": 0.0125,
+      "f1": 0.009615384615384616,
+      "roc_auc": 0.3759150552486188,
+      "seed": 999,
+      "train_time_s": 4.57,
+      "infer_time_s": 0.1726
+    },
+    "timestamp": "2026-06-07T15:59:44.817659"
+  },
+  {
+    "experiment": "BATADAL",
+    "model": "GRU",
+    "seed": 42,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.753731343283582,
+      "precision": 0.01639344262295082,
+      "recall": 0.025,
+      "f1": 0.019801980198019802,
+      "roc_auc": 0.15662983425414367,
+      "seed": 42,
+      "train_time_s": 4.4,
+      "infer_time_s": 0.1598
+    },
+    "timestamp": "2026-06-07T15:59:49.486824"
+  },
+  {
+    "experiment": "BATADAL",
+    "model": "GRU",
+    "seed": 42,
+    "scenario": "noise",
+    "metrics": {
+      "accuracy": 0.8830845771144279,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.13779350828729284,
+      "seed": 42,
+      "train_time_s": 4.69,
+      "infer_time_s": 0.1615
+    },
+    "timestamp": "2026-06-07T15:59:54.381697"
+  },
+  {
+    "experiment": "BATADAL",
+    "model": "GRU",
+    "seed": 123,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.8980099502487562,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.08725828729281768,
+      "seed": 123,
+      "train_time_s": 6.9,
+      "infer_time_s": 0.1612
+    },
+    "timestamp": "2026-06-07T16:00:01.552026"
+  },
+  {
+    "experiment": "BATADAL",
+    "model": "GRU",
+    "seed": 123,
+    "scenario": "noise",
+    "metrics": {
+      "accuracy": 0.8980099502487562,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.14204074585635357,
+      "seed": 123,
+      "train_time_s": 6.04,
+      "infer_time_s": 0.1635
+    },
+    "timestamp": "2026-06-07T16:00:07.800912"
+  },
+  {
+    "experiment": "BATADAL",
+    "model": "GRU",
+    "seed": 2026,
+    "scenario": "original",
+    "metrics": {
+      "accuracy": 0.8967661691542289,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.0657803867403315,
+      "seed": 2026,
+      "train_time_s": 5.27,
+      "infer_time_s": 0.1634
+    },
+    "timestamp": "2026-06-07T16:00:13.333855"
   },
   {
     "experiment": "BATADAL",
@@ -515,16 +515,16 @@
     "seed": 2026,
     "scenario": "noise",
     "metrics": {
-      "accuracy": 0.900497512437811,
+      "accuracy": 0.8718905472636815,
       "precision": 0.0,
       "recall": 0.0,
       "f1": 0.0,
-      "roc_auc": 0.8313363259668509,
+      "roc_auc": 0.11655732044198897,
       "seed": 2026,
-      "train_time_s": 5.54,
-      "infer_time_s": 0.3417
+      "train_time_s": 7.46,
+      "infer_time_s": 0.1629
     },
-    "timestamp": "2026-06-07T00:54:43.855644"
+    "timestamp": "2026-06-07T16:00:21.007734"
   },
   {
     "experiment": "BATADAL",
@@ -536,12 +536,12 @@
       "precision": 0.0,
       "recall": 0.0,
       "f1": 0.0,
-      "roc_auc": 0.7974620165745856,
+      "roc_auc": 0.11103245856353591,
       "seed": 7,
-      "train_time_s": 5.78,
-      "infer_time_s": 0.4569
+      "train_time_s": 5.62,
+      "infer_time_s": 0.1698
     },
-    "timestamp": "2026-06-07T00:54:50.207018"
+    "timestamp": "2026-06-07T16:00:26.899948"
   },
   {
     "experiment": "BATADAL",
@@ -549,16 +549,16 @@
     "seed": 7,
     "scenario": "noise",
     "metrics": {
-      "accuracy": 0.900497512437811,
+      "accuracy": 0.845771144278607,
       "precision": 0.0,
       "recall": 0.0,
       "f1": 0.0,
-      "roc_auc": 0.39782458563535905,
+      "roc_auc": 0.09359461325966852,
       "seed": 7,
-      "train_time_s": 4.75,
-      "infer_time_s": 0.3407
+      "train_time_s": 5.02,
+      "infer_time_s": 0.1683
     },
-    "timestamp": "2026-06-07T00:54:55.339896"
+    "timestamp": "2026-06-07T16:00:32.128267"
   },
   {
     "experiment": "BATADAL",
@@ -570,12 +570,12 @@
       "precision": 0.0,
       "recall": 0.0,
       "f1": 0.0,
-      "roc_auc": 0.23373618784530387,
+      "roc_auc": 0.14425069060773482,
       "seed": 999,
-      "train_time_s": 4.95,
-      "infer_time_s": 0.356
+      "train_time_s": 5.37,
+      "infer_time_s": 0.1583
     },
-    "timestamp": "2026-06-07T00:55:00.778327"
+    "timestamp": "2026-06-07T16:00:37.762616"
   },
   {
     "experiment": "BATADAL",
@@ -583,16 +583,16 @@
     "seed": 999,
     "scenario": "noise",
     "metrics": {
-      "accuracy": 0.900497512437811,
+      "accuracy": 0.8930348258706468,
       "precision": 0.0,
       "recall": 0.0,
       "f1": 0.0,
-      "roc_auc": 0.8654005524861879,
+      "roc_auc": 0.15559392265193367,
       "seed": 999,
-      "train_time_s": 6.36,
-      "infer_time_s": 0.3391
+      "train_time_s": 6.68,
+      "infer_time_s": 0.1685
     },
-    "timestamp": "2026-06-07T00:55:07.524768"
+    "timestamp": "2026-06-07T16:00:44.656404"
   },
   {
     "experiment": "BATADAL",
@@ -600,16 +600,16 @@
     "seed": 42,
     "scenario": "original",
     "metrics": {
-      "accuracy": 0.900497512437811,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "roc_auc": 0.4738604972375691,
+      "accuracy": 0.40049751243781095,
+      "precision": 0.030373831775700934,
+      "recall": 0.1625,
+      "f1": 0.051181102362204724,
+      "roc_auc": 0.14366367403314914,
       "seed": 42,
-      "train_time_s": 2.14,
-      "infer_time_s": 0.1957
+      "train_time_s": 2.74,
+      "infer_time_s": 0.1262
     },
-    "timestamp": "2026-06-07T00:55:09.963668"
+    "timestamp": "2026-06-07T16:00:47.625012"
   },
   {
     "experiment": "BATADAL",
@@ -617,16 +617,16 @@
     "seed": 42,
     "scenario": "noise",
     "metrics": {
-      "accuracy": 0.900497512437811,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "roc_auc": 0.5575448895027625,
+      "accuracy": 0.4987562189054726,
+      "precision": 0.0345821325648415,
+      "recall": 0.15,
+      "f1": 0.05620608899297424,
+      "roc_auc": 0.1225828729281768,
       "seed": 42,
-      "train_time_s": 2.15,
-      "infer_time_s": 0.1914
+      "train_time_s": 2.96,
+      "infer_time_s": 0.1164
     },
-    "timestamp": "2026-06-07T00:55:12.339730"
+    "timestamp": "2026-06-07T16:00:50.744158"
   },
   {
     "experiment": "BATADAL",
@@ -634,16 +634,16 @@
     "seed": 123,
     "scenario": "original",
     "metrics": {
-      "accuracy": 0.900497512437811,
+      "accuracy": 0.8407960199004975,
       "precision": 0.0,
       "recall": 0.0,
       "f1": 0.0,
-      "roc_auc": 0.5471512430939227,
+      "roc_auc": 0.13275207182320442,
       "seed": 123,
-      "train_time_s": 2.18,
-      "infer_time_s": 0.4728
+      "train_time_s": 2.76,
+      "infer_time_s": 0.1281
     },
-    "timestamp": "2026-06-07T00:55:15.103443"
+    "timestamp": "2026-06-07T16:00:53.736726"
   },
   {
     "experiment": "BATADAL",
@@ -651,16 +651,16 @@
     "seed": 123,
     "scenario": "noise",
     "metrics": {
-      "accuracy": 0.900497512437811,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "roc_auc": 0.7204765193370166,
+      "accuracy": 0.4937810945273632,
+      "precision": 0.036827195467422094,
+      "recall": 0.1625,
+      "f1": 0.06004618937644342,
+      "roc_auc": 0.13641229281767955,
       "seed": 123,
-      "train_time_s": 2.4,
-      "infer_time_s": 0.187
+      "train_time_s": 3.07,
+      "infer_time_s": 0.1239
     },
-    "timestamp": "2026-06-07T00:55:17.728046"
+    "timestamp": "2026-06-07T16:00:56.972623"
   },
   {
     "experiment": "BATADAL",
@@ -668,16 +668,16 @@
     "seed": 2026,
     "scenario": "original",
     "metrics": {
-      "accuracy": 0.900497512437811,
+      "accuracy": 0.8694029850746269,
       "precision": 0.0,
       "recall": 0.0,
       "f1": 0.0,
-      "roc_auc": 0.6752762430939226,
+      "roc_auc": 0.10402279005524864,
       "seed": 2026,
-      "train_time_s": 2.27,
-      "infer_time_s": 0.1962
+      "train_time_s": 3.19,
+      "infer_time_s": 0.1243
     },
-    "timestamp": "2026-06-07T00:55:20.305710"
+    "timestamp": "2026-06-07T16:01:00.395510"
   },
   {
     "experiment": "BATADAL",
@@ -685,16 +685,16 @@
     "seed": 2026,
     "scenario": "noise",
     "metrics": {
-      "accuracy": 0.900497512437811,
+      "accuracy": 0.8482587064676617,
       "precision": 0.0,
       "recall": 0.0,
       "f1": 0.0,
-      "roc_auc": 0.6700448895027624,
+      "roc_auc": 0.09293853591160221,
       "seed": 2026,
-      "train_time_s": 2.38,
-      "infer_time_s": 0.1881
+      "train_time_s": 3.43,
+      "infer_time_s": 0.1599
     },
-    "timestamp": "2026-06-07T00:55:22.919892"
+    "timestamp": "2026-06-07T16:01:04.024513"
   },
   {
     "experiment": "BATADAL",
@@ -702,16 +702,16 @@
     "seed": 7,
     "scenario": "original",
     "metrics": {
-      "accuracy": 0.900497512437811,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "roc_auc": 0.5412983425414365,
+      "accuracy": 0.26865671641791045,
+      "precision": 0.026119402985074626,
+      "recall": 0.175,
+      "f1": 0.045454545454545456,
+      "roc_auc": 0.1379488950276243,
       "seed": 7,
-      "train_time_s": 2.33,
-      "infer_time_s": 0.1861
+      "train_time_s": 2.55,
+      "infer_time_s": 0.1296
     },
-    "timestamp": "2026-06-07T00:55:25.541650"
+    "timestamp": "2026-06-07T16:01:06.800173"
   },
   {
     "experiment": "BATADAL",
@@ -719,16 +719,16 @@
     "seed": 7,
     "scenario": "noise",
     "metrics": {
-      "accuracy": 0.900497512437811,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "roc_auc": 0.7893991712707182,
+      "accuracy": 0.35572139303482586,
+      "precision": 0.02391304347826087,
+      "recall": 0.1375,
+      "f1": 0.040740740740740744,
+      "roc_auc": 0.10725138121546962,
       "seed": 7,
-      "train_time_s": 2.19,
-      "infer_time_s": 0.188
+      "train_time_s": 2.78,
+      "infer_time_s": 0.1589
     },
-    "timestamp": "2026-06-07T00:55:27.959870"
+    "timestamp": "2026-06-07T16:01:09.776739"
   },
   {
     "experiment": "BATADAL",
@@ -736,16 +736,16 @@
     "seed": 999,
     "scenario": "original",
     "metrics": {
-      "accuracy": 0.900497512437811,
+      "accuracy": 0.8718905472636815,
       "precision": 0.0,
       "recall": 0.0,
       "f1": 0.0,
-      "roc_auc": 0.6173169889502763,
+      "roc_auc": 0.11072168508287292,
       "seed": 999,
-      "train_time_s": 2.21,
-      "infer_time_s": 0.2196
+      "train_time_s": 2.99,
+      "infer_time_s": 0.1268
     },
-    "timestamp": "2026-06-07T00:55:30.510029"
+    "timestamp": "2026-06-07T16:01:12.993404"
   },
   {
     "experiment": "BATADAL",
@@ -753,15 +753,15 @@
     "seed": 999,
     "scenario": "noise",
     "metrics": {
-      "accuracy": 0.900497512437811,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0,
-      "roc_auc": 0.7601001381215469,
+      "accuracy": 0.47388059701492535,
+      "precision": 0.03523035230352303,
+      "recall": 0.1625,
+      "f1": 0.05790645879732739,
+      "roc_auc": 0.1453556629834254,
       "seed": 999,
-      "train_time_s": 2.32,
-      "infer_time_s": 0.1762
+      "train_time_s": 2.57,
+      "infer_time_s": 0.1209
     },
-    "timestamp": "2026-06-07T00:55:33.054640"
+    "timestamp": "2026-06-07T16:01:15.728294"
   }
 ]

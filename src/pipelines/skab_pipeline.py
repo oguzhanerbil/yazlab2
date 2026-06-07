@@ -53,10 +53,13 @@ def run_automata_skab(
 
     predictions, explanations = automata.predict(test_series)
 
-    # Etiket boyutunu hizala
-    min_len = min(len(predictions), len(y_test))
-    y_true = y_test[:min_len]
-    y_pred = predictions[:min_len]
+    # Correct alignment: shift target labels by window_size - 1 + path_length
+    offset = cfg.window_size - 1 + getattr(cfg, "path_length", 2)
+    y_true = y_test[offset:]
+    y_pred = predictions
+    min_len = min(len(y_pred), len(y_true))
+    y_true = y_true[:min_len]
+    y_pred = y_pred[:min_len]
 
     metrics = compute_metrics(y_true, y_pred)
     metrics["n_states"] = automata.get_state_count()
@@ -99,8 +102,17 @@ def run_dl_model_skab(
     input_shape = (X_tr_seq.shape[1], X_tr_seq.shape[2])
     model.build(input_shape, seed=seed)
 
+    # Class weights for imbalance mitigation
+    neg_count = np.sum(y_tr_seq == 0)
+    pos_count = np.sum(y_tr_seq == 1)
+    total = len(y_tr_seq)
+    class_weight = {
+        0: (total / (2.0 * neg_count)) if neg_count > 0 else 1.0,
+        1: (total / (2.0 * pos_count)) if pos_count > 0 else 1.0
+    }
+
     t0 = time.time()
-    model.fit(X_tr_seq, y_tr_seq, X_val_seq, y_val_seq)
+    model.fit(X_tr_seq, y_tr_seq, X_val_seq, y_val_seq, class_weight=class_weight)
     train_time = time.time() - t0
 
     t1 = time.time()
@@ -112,6 +124,67 @@ def run_dl_model_skab(
     metrics["train_time_s"] = round(train_time, 2)
     metrics["infer_time_s"] = round(infer_time, 4)
     return metrics
+
+
+def run_single_dl_fold_seed(
+    model_name: str,
+    seed: int,
+    fold_idx: int,
+    X_raw_val: np.ndarray,
+    y_raw_val: np.ndarray,
+    train_idx: np.ndarray,
+    test_idx: np.ndarray,
+    noise_std: float,
+) -> dict:
+    """Tek bir seed ve fold için DL modelini eğitip değerlendirir (Multiprocessing uyumlu)."""
+    import numpy as np
+    import pandas as pd
+    import tensorflow as tf
+    from configs import config
+    from src.data import Preprocessor
+    
+    # CPU thread sayısını sınırla ki context switching overhead olmasın
+    tf.config.threading.set_intra_op_parallelism_threads(2)
+    tf.config.threading.set_inter_op_parallelism_threads(2)
+
+    X_tr = X_raw_val[train_idx]
+    X_te = X_raw_val[test_idx]
+    y_tr = y_raw_val[train_idx]
+    y_te = y_raw_val[test_idx]
+
+    # Val için son %20 of train
+    val_split = int(len(X_tr) * 0.8)
+    X_val = X_tr[val_split:]
+    y_val = y_tr[val_split:]
+    X_tr2 = X_tr[:val_split]
+    y_tr2 = y_tr[:val_split]
+
+    from copy import deepcopy
+    dl_prep_cfg = deepcopy(config.preprocessing)
+    dl_prep_cfg.pca_n_components = None  # Disable PCA for DL models to retain full features!
+    prep = Preprocessor(dl_prep_cfg)
+    
+    X_tr2_p = prep.fit_transform(pd.DataFrame(X_tr2))
+    X_val_p = prep.transform(pd.DataFrame(X_val))
+    X_te_p = prep.transform(pd.DataFrame(X_te))
+
+    fold_results = {}
+    for scenario in ["original", "noise"]:
+        metrics = run_dl_model_skab(
+            model_name,
+            X_tr2_p, y_tr2,
+            X_val_p, y_val,
+            X_te_p, y_te,
+            seed=seed,
+            scenario=scenario,
+            noise_std=noise_std,
+        )
+        metrics["seed"] = seed
+        metrics["fold"] = fold_idx
+        metrics["scenario"] = scenario
+        fold_results[scenario] = metrics
+        
+    return fold_results
 
 
 def run_skab_experiment() -> None:
@@ -179,51 +252,35 @@ def run_skab_experiment() -> None:
             })
 
     # DL modelleri
+    from joblib import Parallel, delayed
     for model_name in ["LSTM", "GRU", "1D-CNN"]:
         all_results[model_name] = {sc: [] for sc in scenarios}
         logger.info(f"Derin Öğrenme Modeli: {model_name} deneyi başlatılıyor...")
         for seed in exp_cfg.random_seeds:
+            logger.info(f"DL Model: {model_name} | Seed: {seed} paralel eğitiliyor (5 folds)...")
             np.random.seed(seed)
-            for fold_idx, (train_idx, test_idx) in enumerate(
-                skab_kfold_splits(X_raw.values, y_raw.values, groups, n_splits=5)
-            ):
-                logger.info(f"DL Model: {model_name} | Seed: {seed} | Fold: {fold_idx + 1}/5 eğitiliyor...")
-                X_tr = X_raw.values[train_idx]
-                X_te = X_raw.values[test_idx]
-                y_tr = y_raw.values[train_idx]
-                y_te = y_raw.values[test_idx]
-
-                # Val için son %20 of train
-                val_split = int(len(X_tr) * 0.8)
-                X_val = X_tr[val_split:]
-                y_val = y_tr[val_split:]
-                X_tr2 = X_tr[:val_split]
-                y_tr2 = y_tr[:val_split]
-
-                prep = Preprocessor(config.preprocessing)
-                X_tr2_p = prep.fit_transform(pd.DataFrame(X_tr2))
-                X_val_p = prep.transform(pd.DataFrame(X_val))
-                X_te_p = prep.transform(pd.DataFrame(X_te))
-
+            splits = list(skab_kfold_splits(X_raw.values, y_raw.values, groups, n_splits=5))
+            
+            results_parallel = Parallel(n_jobs=5)(
+                delayed(run_single_dl_fold_seed)(
+                    model_name, seed, fold_idx, X_raw.values, y_raw.values, train_idx, test_idx, exp_cfg.noise_std
+                )
+                for fold_idx, (train_idx, test_idx) in enumerate(splits)
+            )
+            
+            for fold_res in results_parallel:
                 for scenario in ["original", "noise"]:
-                    metrics = run_dl_model_skab(
-                        model_name,
-                        X_tr2_p, y_tr2,
-                        X_val_p, y_val,
-                        X_te_p, y_te,
-                        seed=seed,
-                        scenario=scenario,
-                        noise_std=exp_cfg.noise_std,
-                    )
-                    metrics["seed"] = seed
-                    metrics["fold"] = fold_idx
+                    metrics = fold_res[scenario]
                     all_results[model_name][scenario].append(metrics)
-
+                    
+            # Log metrics for the seed
+            for fold_res in results_parallel:
+                metrics = fold_res["original"]
                 exp_logger.log({
                     "experiment": "SKAB",
                     "model": model_name,
                     "seed": seed,
-                    "fold": fold_idx,
+                    "fold": metrics["fold"],
                     "scenario": "original",
                     "metrics": metrics,
                 })
