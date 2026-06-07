@@ -9,7 +9,7 @@
     "f1": 0.138996138996139,
     "n_states": 25,
     "n_transitions": 63,
-    "timestamp": "2026-06-07T16:01:15.874162"
+    "timestamp": "2026-06-07T18:30:47.904771"
   },
   {
     "param": "window_size",
@@ -21,7 +21,7 @@
     "f1": 0.1794871794871795,
     "n_states": 63,
     "n_transitions": 137,
-    "timestamp": "2026-06-07T16:01:15.941106"
+    "timestamp": "2026-06-07T18:30:47.964328"
   },
   {
     "param": "window_size",
@@ -33,7 +33,7 @@
     "f1": 0.1935483870967742,
     "n_states": 137,
     "n_transitions": 260,
-    "timestamp": "2026-06-07T16:01:16.052553"
+    "timestamp": "2026-06-07T18:30:48.069279"
   },
   {
     "param": "window_size",
@@ -45,7 +45,7 @@
     "f1": 0.2178988326848249,
     "n_states": 260,
     "n_transitions": 432,
-    "timestamp": "2026-06-07T16:01:16.319182"
+    "timestamp": "2026-06-07T18:30:48.328970"
   },
   {
     "param": "alphabet_size",
@@ -57,7 +57,7 @@
     "f1": 0.1794871794871795,
     "n_states": 63,
     "n_transitions": 137,
-    "timestamp": "2026-06-07T16:01:16.394671"
+    "timestamp": "2026-06-07T18:30:48.391505"
   },
   {
     "param": "alphabet_size",
@@ -69,7 +69,7 @@
     "f1": 0.1792717086834734,
     "n_states": 171,
     "n_transitions": 392,
-    "timestamp": "2026-06-07T16:01:16.472266"
+    "timestamp": "2026-06-07T18:30:48.461445"
   },
   {
     "param": "alphabet_size",
@@ -81,7 +81,7 @@
     "f1": 0.1826086956521739,
     "n_states": 292,
     "n_transitions": 655,
-    "timestamp": "2026-06-07T16:01:16.599918"
+    "timestamp": "2026-06-07T18:30:48.584895"
   },
   {
     "param": "alphabet_size",
@@ -93,6 +93,6 @@
     "f1": 0.16845878136200718,
     "n_states": 475,
     "n_transitions": 1005,
-    "timestamp": "2026-06-07T16:01:16.931573"
+    "timestamp": "2026-06-07T18:30:48.930072"
   }
 ]

@@ -19,7 +19,9 @@ if sys.platform == 'darwin':
     os.environ['OBJC_DISABLE_INITIALIZE_FORK_SAFETY'] = 'YES'
     os.environ['TF_METAL_DISABLED'] = '1'
 
-os.environ['CUDA_VISIBLE_DEVICES'] = '-1'
+if os.environ.get('FORCE_CPU', 'false').lower() == 'true' or sys.platform == 'darwin':
+    os.environ['CUDA_VISIBLE_DEVICES'] = '-1'
+
 os.environ['TF_ENABLE_ONEDNN_OPTS'] = '1'  # Windows 24-core CPU için oneDNN hızlandırmasını açıyoruz
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
 
@@ -28,6 +30,17 @@ if sys.platform == 'darwin':
         from threadpoolctl import threadpool_limits
         threadpool_limits(limits=1)
     except ImportError:
+        pass
+
+# Configure GPU Memory Growth if GPU is visible
+if os.environ.get('CUDA_VISIBLE_DEVICES') != '-1':
+    try:
+        import tensorflow as tf
+        _gpus = tf.config.list_physical_devices('GPU')
+        if _gpus:
+            for _gpu in _gpus:
+                tf.config.experimental.set_memory_growth(_gpu, True)
+    except Exception:
         pass
 # ==============================================================================
 

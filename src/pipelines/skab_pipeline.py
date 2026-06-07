@@ -255,35 +255,44 @@ def run_skab_experiment() -> None:
     from joblib import Parallel, delayed
     for model_name in ["LSTM", "GRU", "1D-CNN"]:
         all_results[model_name] = {sc: [] for sc in scenarios}
-        logger.info(f"Derin Öğrenme Modeli: {model_name} deneyi başlatılıyor...")
+        logger.info(f"Derin Öğrenme Modeli: {model_name} deneyi başlatılıyor (paralel 25 folds)...")
+        
+        # Flatten all seed + fold tasks
+        tasks = []
         for seed in exp_cfg.random_seeds:
-            logger.info(f"DL Model: {model_name} | Seed: {seed} paralel eğitiliyor (5 folds)...")
             np.random.seed(seed)
             splits = list(skab_kfold_splits(X_raw.values, y_raw.values, groups, n_splits=5))
-            
-            results_parallel = Parallel(n_jobs=5)(
-                delayed(run_single_dl_fold_seed)(
-                    model_name, seed, fold_idx, X_raw.values, y_raw.values, train_idx, test_idx, exp_cfg.noise_std
-                )
-                for fold_idx, (train_idx, test_idx) in enumerate(splits)
+            for fold_idx, (train_idx, test_idx) in enumerate(splits):
+                tasks.append((seed, fold_idx, train_idx, test_idx))
+                
+        results_parallel = Parallel(n_jobs=8)(
+            delayed(run_single_dl_fold_seed)(
+                model_name, seed, fold_idx, X_raw.values, y_raw.values, train_idx, test_idx, exp_cfg.noise_std
             )
-            
-            for fold_res in results_parallel:
-                for scenario in ["original", "noise"]:
+            for seed, fold_idx, train_idx, test_idx in tasks
+        )
+        
+        for fold_res in results_parallel:
+            if not fold_res:
+                continue
+            for scenario in ["original", "noise"]:
+                if scenario in fold_res:
                     metrics = fold_res[scenario]
                     all_results[model_name][scenario].append(metrics)
                     
-            # Log metrics for the seed
-            for fold_res in results_parallel:
-                metrics = fold_res["original"]
-                exp_logger.log({
-                    "experiment": "SKAB",
-                    "model": model_name,
-                    "seed": seed,
-                    "fold": metrics["fold"],
-                    "scenario": "original",
-                    "metrics": metrics,
-                })
+        # Log metrics for original scenarios
+        for fold_res in results_parallel:
+            if not fold_res or "original" not in fold_res:
+                continue
+            metrics = fold_res["original"]
+            exp_logger.log({
+                "experiment": "SKAB",
+                "model": model_name,
+                "seed": metrics["seed"],
+                "fold": metrics["fold"],
+                "scenario": "original",
+                "metrics": metrics,
+            })
 
     # Sonuçları kaydet
     log_path = exp_logger.save("skab_results.json")
