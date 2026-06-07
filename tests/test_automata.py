@@ -229,6 +229,40 @@ class TestProbabilisticAutomata(unittest.TestCase):
         self.assertEqual(nearest, "abc")
         self.assertEqual(dist, 1)
 
+    def test_similarity_and_counterfactual_explanations(self):
+        """Yeni eklenen benzerlik ve counterfactual açıklamalarını test eder."""
+        cfg = self._make_cfg(threshold=0.1)
+        automata = ProbabilisticAutomata(cfg)
+        # 3 karakterli kelimelerden oluşan bir veri ile eğit
+        # aab -> abc -> bcc -> ccc
+        train = np.array([0.0, 0.5, 1.0, 1.5, 2.0, 1.5, 1.0, 0.5, 0.0])
+        automata.fit(train)
+        
+        # Test: normal ve unseen durumlar içeren bir seri
+        test = np.array([0.0, 0.6, 1.1, 3.0, 2.0])
+        predictions, explanations = automata.predict(test)
+        
+        self.assertGreater(len(explanations), 0)
+        for exp in explanations:
+            # similarity explanations key should exist
+            self.assertIn("similarity_explanations", exp)
+            self.assertIn("counterfactuals", exp)
+            
+            # If status is unseen, similarity list should be populated (up to 3 items)
+            if exp["status"] == "unseen":
+                self.assertGreater(len(exp["similarity_explanations"]), 0)
+                self.assertLessEqual(len(exp["similarity_explanations"]), 3)
+                # closest distance pattern should match mapped_to
+                self.assertEqual(exp["similarity_explanations"][0]["pattern"], exp["mapped_to"])
+                
+            # Counterfactual list should be populated
+            # Since the vocab is small, alternative transitions that change decision should be listed
+            self.assertLessEqual(len(exp["counterfactuals"]), 3)
+            for cf in exp["counterfactuals"]:
+                self.assertIn("alternative_pattern", cf)
+                self.assertIn("new_decision", cf)
+                self.assertNotEqual(cf["new_decision"], exp["decision"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

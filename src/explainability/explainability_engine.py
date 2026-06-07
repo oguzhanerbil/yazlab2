@@ -28,16 +28,28 @@ class ExplainabilityEngine:
         ]
         if explanation.get("mapped_to"):
             lines.append(f"Nearest Pat. : {explanation['mapped_to']} "
-                         f"(edit_dist = {explanation['edit_distance']})")
+                          f"(edit_dist = {explanation['edit_distance']})")
+            
+        if explanation.get("similarity_explanations"):
+            sims = ", ".join(f"{item['pattern']}(dist={item['distance']})" for item in explanation["similarity_explanations"])
+            lines.append(f"Similarity   : {sims}")
+
         if explanation["transitions"]:
             lines.append("Transitions  :")
             for t in explanation["transitions"]:
                 lines.append(f"  {t['from']} -> {t['to']} : {t['probability']:.4f}")
+                
         lines += [
             f"Path Prob.   : {explanation['path_probability']:.6f}",
             f"Decision     : {explanation['decision'].upper()}",
             f"Confidence   : {explanation['confidence_score']:.6f}",
         ]
+
+        if explanation.get("counterfactuals"):
+            lines.append("Counterfactuals:")
+            for cf in explanation["counterfactuals"]:
+                lines.append(f"  If pattern was '{cf['alternative_pattern']}' -> decision: {cf['new_decision'].upper()} (edit_dist={cf['edit_distance']}, path_prob={cf['path_probability']:.6f})")
+                
         return "\n".join(lines)
 
     def format_json(self, explanation: dict) -> str:

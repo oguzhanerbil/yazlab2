@@ -12,7 +12,7 @@ from typing import Dict, List, Optional, Tuple, Set
 from configs import AutomataConfig
 from src.automata.paa import PAA
 from src.automata.sax import SAX
-from src.automata.levenshtein import find_nearest_pattern
+from src.automata.levenshtein import find_nearest_pattern, levenshtein_distance
 
 
 class ProbabilisticAutomata:
@@ -114,6 +114,66 @@ class ProbabilisticAutomata:
 
         return np.array(predictions), explanations
 
+    def _get_similarity_explanation(self, pattern: str) -> List[dict]:
+        """Unseen pattern'ların en yakın pattern'lara olan mesafelerini raporlar (top 3)."""
+        known_list = self.get_known_patterns()
+        if not known_list:
+            return []
+        dists = []
+        for kp in known_list:
+            dists.append({
+                "pattern": kp,
+                "distance": levenshtein_distance(pattern, kp)
+            })
+        dists.sort(key=lambda x: x["distance"])
+        return dists[:3]
+
+    def _get_counterfactual_analysis(
+        self, resolved_states: List[str], current_is_anomaly: bool
+    ) -> List[dict]:
+        """
+        Alternatif pattern'lar altında model çıktısının nasıl değişeceğinin analiz edilmesi.
+        sub_patterns içindeki ilk geçişin (incoming_pattern) yerine farklı bir pattern konulsaydı ne olurdu?
+        """
+        if len(resolved_states) < 2:
+            return []
+        
+        # resolved_states: [S_i, S_{i+1}, S_{i+2}, ...]
+        # incoming_pattern corresponding to index 1: we try to replace index 1 with other known states
+        src_state = resolved_states[0]
+        current_target = resolved_states[1]
+        
+        alternatives = []
+        known_list = self.get_known_patterns()
+        
+        for alt_state in known_list:
+            if alt_state == current_target:
+                continue
+            
+            # Oluşacak yeni yolu kur
+            temp_path = list(resolved_states)
+            temp_path[1] = alt_state
+            
+            # Yeni yol olasılığını hesapla
+            path_prob = 1.0
+            for j in range(len(temp_path) - 1):
+                path_prob *= self._get_transition_prob(temp_path[j], temp_path[j + 1])
+                
+            is_anomaly = path_prob < self._cfg.anomaly_threshold
+            
+            # Eğer bu değişiklik kararı tersine çeviriyorsa (normal -> anomali veya anomali -> normal)
+            if is_anomaly != current_is_anomaly:
+                alternatives.append({
+                    "alternative_pattern": alt_state,
+                    "path_probability": round(path_prob, 6),
+                    "new_decision": "normal" if not is_anomaly else "anomaly",
+                    "edit_distance": levenshtein_distance(current_target, alt_state)
+                })
+                
+        # En yakın (edit distance olarak) alternatife göre sırala
+        alternatives.sort(key=lambda x: x["edit_distance"])
+        return alternatives[:3]
+
     def _evaluate_path(self, i: int, sub_patterns: List[str]) -> Tuple[dict, bool]:
         """Çok adımlı geçiş yolunu değerlendirir."""
         # sub_patterns: [S_i, S_{i+1}, ..., S_{i+k}]
@@ -144,6 +204,14 @@ class ProbabilisticAutomata:
 
         is_anomaly = path_prob < self._cfg.anomaly_threshold
 
+        # similarity based explanations
+        similarity_explanations = []
+        if statuses[1] == "unseen":
+            similarity_explanations = self._get_similarity_explanation(incoming_pattern)
+
+        # counterfactual analysis
+        counterfactuals = self._get_counterfactual_analysis(resolved_states, is_anomaly)
+
         explanation = self._build_explanation(
             time_step=i,
             prev_state=prev_state,
@@ -157,6 +225,8 @@ class ProbabilisticAutomata:
             transitions=transitions_info,
             path_probability=path_prob,
             is_anomaly=is_anomaly,
+            similarity_explanations=similarity_explanations,
+            counterfactuals=counterfactuals,
         )
         return explanation, is_anomaly
 
@@ -166,6 +236,29 @@ class ProbabilisticAutomata:
         is_seen = status == "seen"
         prob = 0.5 if is_seen else 0.0
         is_anomaly = not is_seen or prob < self._cfg.anomaly_threshold
+
+        similarity_explanations = []
+        if status == "unseen":
+            similarity_explanations = self._get_similarity_explanation(pattern)
+
+        # single step - counterfactual: if we replaced it with any known state
+        counterfactuals = []
+        if resolved:
+            known_list = self.get_known_patterns()
+            for alt_state in known_list:
+                if alt_state == resolved:
+                    continue
+                alt_prob = 0.5
+                alt_anomaly = False # known state is normal
+                if alt_anomaly != is_anomaly:
+                    counterfactuals.append({
+                        "alternative_pattern": alt_state,
+                        "path_probability": alt_prob,
+                        "new_decision": "normal" if not alt_anomaly else "anomaly",
+                        "edit_distance": levenshtein_distance(resolved, alt_state)
+                    })
+            counterfactuals.sort(key=lambda x: x["edit_distance"])
+            counterfactuals = counterfactuals[:3]
 
         explanation = self._build_explanation(
             time_step=t,
@@ -180,6 +273,8 @@ class ProbabilisticAutomata:
             transitions=[],
             path_probability=prob,
             is_anomaly=is_anomaly,
+            similarity_explanations=similarity_explanations,
+            counterfactuals=counterfactuals,
         )
         return explanation, is_anomaly
 
@@ -212,6 +307,8 @@ class ProbabilisticAutomata:
         transitions: List[Tuple[str, str, float]],
         path_probability: float,
         is_anomaly: bool,
+        similarity_explanations: Optional[List[dict]] = None,
+        counterfactuals: Optional[List[dict]] = None,
     ) -> dict:
         """Açıklama sözlüğünü oluşturur (JSON formatına uygun)."""
         return {
@@ -228,6 +325,8 @@ class ProbabilisticAutomata:
             "path_probability": round(path_probability, 6),
             "decision": "anomaly" if is_anomaly else "normal",
             "confidence_score": round(path_probability, 6),
+            "similarity_explanations": similarity_explanations or [],
+            "counterfactuals": counterfactuals or [],
         }
 
     # ------------------------------------------------------------------ #

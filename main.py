@@ -67,7 +67,7 @@ def main(args=None) -> None:
     )
     parser.add_argument(
         "--mode",
-        choices=["all", "skab", "batadal", "params", "test"],
+        choices=["all", "skab", "batadal", "params", "cross", "test"],
         default="all",
         help="Çalıştırılacak mod",
     )
@@ -112,6 +112,14 @@ def main(args=None) -> None:
             run_parameter_sensitivity(parsed.dataset)
         except Exception as e:
             logger.error(f"Parametre analizi hatası: {e}")
+
+    if parsed.mode in ("cross", "all"):
+        logger.info("Çapraz veri seti pipeline'ı başlatılıyor...")
+        try:
+            from src.pipelines.cross_dataset_pipeline import run_cross_dataset_experiment
+            run_cross_dataset_experiment()
+        except Exception as e:
+            logger.error(f"Çapraz veri seti pipeline hatası: {e}")
 
     logger.info("Tüm deneyler tamamlandı. Sonuçlar: results/")
 
