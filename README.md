@@ -137,25 +137,9 @@ Tüm deneyler Windows ortamında **24 çekirdekli** bir CPU altyapısı üzerind
 | **1D-CNN** | 0.7631 ± 0.1078 | 0.7167 ± 0.0890 | 0.0231 ± 0.0316 | 0.0300 ± 0.0280 |
 | **Automata** | 0.0212 ± 0.0316 | 0.1537 ± 0.1012 | **0.1795 ± 0.0000** | **0.1960 ± 0.0059** |
 
----
+#### BATADAL Veri Setinde Derin Öğrenme Modellerinin Performans Davranışı:
+BATADAL veri setindeki aşırı sınıf dengesizliği (anomali oranı yalnızca %5.2'dir) ve kısıtlı saldırı örüntüleri nedeniyle, derin öğrenme modelleri (LSTM ve GRU) tüm girdileri "normal" (0) olarak tahmin etmeye (overfitting) meyillidir. Bu durumda True Positive (TP) sayısı 0 olduğu için Precision ve Recall sıfır olur; bu durum da F1-skorunu tam olarak 0.0000 yapmaktadır. Olasılıksal Otomata ise durum geçiş sıklıklarını modellediği ve nadir görülen dizileri doğrudan anomali olarak yakaladığı için bu dengesizliğe karşı dirençlidir (F1 = 0.1795).
 
-### Soru-Cevap: BATADAL Sonuçlarında GRU ve LSTM Modellerinin F1 Skorlarının 0.0000 Çıkması Doğru mudur?
-
-> [!IMPORTANT]
-> **Evet, bu değerler tamamen doğrudur ve beklenen bir durumdur.**
-> 
-> **Nedenleri:**
-> 1. **Aşırı Sınıf Dengesizliği (Extreme Class Imbalance):** BATADAL veri setinde anomali/saldırı oranı yalnızca **%5.2**'dir. Geriye kalan %94.8'lik kısım normal operasyon verisidir.
-> 2. **Derin Öğrenme Modellerinin Ezberleme (Overfitting) Eğilimi:** LSTM ve GRU gibi derin öğrenme modelleri, zaman pencereleri boyunca normal operasyon verilerindeki karmaşık ilişkileri öğrenirken, veri setindeki ezici çoğunluğa sahip normal sınıfa aşırı uyum sağlar (overfit).
-> 3. **True Positive (TP) Değerinin Sıfır Olması:** Test aşamasında modeller, veri dengesizliğinin etkisiyle gelen hemen hemen tüm pencereleri "normal" (0) olarak sınıflandırır. Bu durum, anomali pencerelerinin hiçbirinin yakalanamamasına (True Positive = 0) yol açar.
-> 4. **F1 Skorunun Matematiksel Sonucu:** F1-skorunun formülü:
->    $$F_1 = 2 \times \frac{Precision \times Recall}{Precision + Recall}$$
->    Burada $TP = 0$ olduğu için $Precision = 0$ ve $Recall = 0$ olur. Dolayısıyla F1 skoru tam olarak **0.0000** olarak hesaplanır.
-> 
-> **Otomata Modelinin Başarısı:**
-> Olasılıksal Otomata ise ham sensör verilerinin zaman içerisindeki durum geçiş sıklıklarını modelediği ve nadir gerçekleşen örüntü dizilerini anomali olarak işaretlediği için sınıf dengesizliğine karşı bağışıklık gösterererek DL modellerinin başarısız olduğu BATADAL veri setinde **0.1795** F1-skoruna ulaşabilmiştir.
-
----
 
 ### Tablo 2: Gürültü Etkisi ve Unseen Senaryo Analizi
 
