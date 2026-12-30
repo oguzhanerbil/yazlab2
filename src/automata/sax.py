@@ -1,18 +1,16 @@
 """
-SAX – Symbolic Aggregate approXimation
-PAA çıktısını sembolik harflere dönüştürür.
-Gaussian kesim noktaları (breakpoints) kullanılır.
+SAX – Symbolic Aggregate approXimation (Lin, Keogh ve ark., 2003/2007)
+Z-normalize PAA değerlerini N(0,1) altında eşit olasılıklı bölgelere ayıran
+kesim noktalarıyla harflere dönüştürür.
 """
 
 import numpy as np
 from scipy.stats import norm
-from typing import List
 
 
 class SAX:
     """SAX sembolik temsil dönüştürücüsü."""
 
-    # a-z aralığındaki harfler yeterli
     _ALPHABET = "abcdefghijklmnopqrstuvwxyz"
 
     def __init__(self, alphabet_size: int):
@@ -23,23 +21,22 @@ class SAX:
 
     @staticmethod
     def _compute_breakpoints(a: int) -> np.ndarray:
-        """Gaussian dağılımına göre kesim noktalarını hesaplar."""
-        quantiles = np.linspace(0, 1, a + 1)[1:-1]  # uç değerler hariç
-        return norm.ppf(quantiles)
+        """beta_i = Phi^-1(i / a), i = 1..a-1"""
+        return norm.ppf(np.linspace(0, 1, a + 1)[1:-1])
 
     @property
     def alphabet_size(self) -> int:
         return self._alphabet_size
 
+    @property
+    def breakpoints(self) -> np.ndarray:
+        return self._breakpoints.copy()
+
     def transform(self, paa_values: np.ndarray) -> str:
         """PAA değerlerini SAX string'ine dönüştürür."""
-        result = []
-        for val in paa_values:
-            idx = np.searchsorted(self._breakpoints, val, side="right")
-            result.append(self._ALPHABET[idx])
-        return "".join(result)
+        idx = np.searchsorted(self._breakpoints, np.asarray(paa_values, dtype=float), side="right")
+        return "".join(self._ALPHABET[i] for i in np.atleast_1d(idx))
 
     def get_symbol(self, value: float) -> str:
         """Tek bir değeri SAX harfine dönüştürür."""
-        idx = np.searchsorted(self._breakpoints, value, side="right")
-        return self._ALPHABET[idx]
+        return self._ALPHABET[int(np.searchsorted(self._breakpoints, value, side="right"))]

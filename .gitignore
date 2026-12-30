@@ -66,3 +66,11 @@ cover/
 
 # Logs
 *.log
+
+# --- Proje: yerel / yeniden üretilebilir dosyalar ---
+results/*.pkl
+results/*_log.txt
+results/_old_invalid/
+scratch/
+project instructions/
+.claude/

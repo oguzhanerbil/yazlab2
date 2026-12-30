@@ -1,106 +1,83 @@
 """
 Ana Giriş Noktası.
-Tüm deneyleri sırasıyla çalıştırır.
+Tüm deneyleri sırasıyla çalıştırır:
+  test -> skab -> batadal -> cross -> params -> ablation -> stats -> report
+
+Örnek:
+  python main.py --mode all
+  python main.py --mode skab
+  python main.py --mode report      # mevcut sonuçlardan tablo + grafik üret
 """
 import os
 import sys
 
-# ==============================================================================
-# --- APPLE SILICON & TENSORFLOW FINAL BOSS KİLİDİ (EN ÜSTTE OLMALI) ---
-# Python hiçbir kütüphaneyi okumadan önce tüm donanım kilitlerini aktif ediyoruz.
-import sys
-if sys.platform == 'darwin':
-    os.environ['OMP_NUM_THREADS'] = '1'
-    os.environ['OPENBLAS_NUM_THREADS'] = '1'
-    os.environ['MKL_NUM_THREADS'] = '1'
-    os.environ['VECLIB_MAXIMUM_THREADS'] = '1'
-    os.environ['NUMEXPR_NUM_THREADS'] = '1'
-    os.environ['LOKY_MAX_CPU_COUNT'] = '1'
-    os.environ['OBJC_DISABLE_INITIALIZE_FORK_SAFETY'] = 'YES'
-    os.environ['TF_METAL_DISABLED'] = '1'
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
+os.environ.setdefault("CUDA_VISIBLE_DEVICES", "-1")
 
-os.environ['CUDA_VISIBLE_DEVICES'] = '-1'
-os.environ['TF_ENABLE_ONEDNN_OPTS'] = '1'  # Windows 24-core CPU için oneDNN hızlandırmasını açıyoruz
-os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
+import argparse  # noqa: E402
+import traceback  # noqa: E402
+import unittest  # noqa: E402
 
-if sys.platform == 'darwin':
-    try:
-        from threadpoolctl import threadpool_limits
-        threadpool_limits(limits=1)
-    except ImportError:
-        pass
-# ==============================================================================
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+os.chdir(ROOT)
 
-import argparse
-import unittest
-
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
-from configs import config
-from src.utils import get_logger
+from configs import config  # noqa: E402
+from src.utils import get_logger  # noqa: E402
 
 logger = get_logger("Main")
+MODES = ["all", "test", "skab", "batadal", "cross", "params", "ablation", "stats", "report"]
+
 
 def run_tests() -> bool:
-    loader = unittest.TestLoader()
-    suite = loader.discover("tests", pattern="test_*.py")
-    runner = unittest.TextTestRunner(verbosity=2)
-    result = runner.run(suite)
-    return result.wasSuccessful()
+    suite = unittest.TestLoader().discover("tests", pattern="test_*.py")
+    return unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
+
+
+def _step(name, fn):
+    logger.info(f"--- {name} başlatılıyor ---")
+    try:
+        fn()
+    except Exception:
+        logger.error(f"{name} hatası:\n{traceback.format_exc()}")
+        raise
+
 
 def main(args=None) -> None:
-    parser = argparse.ArgumentParser(
-        description="YazLab2 – Probabilistic Automata for Time Series Analysis"
-    )
-    parser.add_argument(
-        "--mode",
-        choices=["all", "skab", "batadal", "params", "test"],
-        default="all",
-        help="Çalıştırılacak mod",
-    )
-    parser.add_argument(
-        "--dataset",
-        choices=["SKAB", "BATADAL"],
-        default="BATADAL",
-        help="Parametre analizi için veri seti",
-    )
+    parser = argparse.ArgumentParser(description="YazLab2 – Probabilistic Automata for Time Series Analysis")
+    parser.add_argument("--mode", choices=MODES, default="all", help="Çalıştırılacak mod")
     parsed = parser.parse_args(args)
-
     os.makedirs(config.experiment.results_dir, exist_ok=True)
+    mode = parsed.mode
 
-    if parsed.mode in ("test", "all"):
-        logger.info("Unit testler çalıştırılıyor...")
-        success = run_tests()
-        if not success:
-            logger.warning("Bazı testler başarısız oldu!")
-        if parsed.mode == "test":
+    if mode in ("test", "all"):
+        if not run_tests():
+            raise SystemExit("Birim testler başarısız.")
+        if mode == "test":
             return
+    if mode in ("skab", "all"):
+        from src.pipelines.skab_pipeline import run_skab_experiment
+        _step("SKAB pipeline", run_skab_experiment)
+    if mode in ("batadal", "all"):
+        from src.pipelines.batadal_pipeline import run_batadal_experiment
+        _step("BATADAL pipeline", run_batadal_experiment)
+    if mode in ("cross", "all"):
+        from src.pipelines.cross_dataset_pipeline import run_cross_dataset_experiment
+        _step("Cross-dataset deneyi", run_cross_dataset_experiment)
+    if mode in ("params", "all"):
+        from src.pipelines.param_sensitivity_pipeline import run_parameter_sensitivity
+        _step("Parametre duyarlılık analizi", run_parameter_sensitivity)
+    if mode in ("ablation", "all"):
+        from src.pipelines.ablation_pipeline import run_automata_ablation
+        _step("Otomata ablasyonu", run_automata_ablation)
+    if mode in ("stats", "all"):
+        from src.evaluation.run_statistical_tests import run_tests as run_stats
+        _step("İstatistiksel testler", run_stats)
+    if mode in ("stats", "report", "cross", "all"):
+        from src.utils.report_builder import build_report
+        _step("Rapor ve grafikler", build_report)
+    logger.info(f"Tamamlandı. Sonuçlar: {config.experiment.results_dir}/")
 
-    if parsed.mode in ("skab", "all"):
-        logger.info("SKAB pipeline başlatılıyor...")
-        try:
-            from src.pipelines.skab_pipeline import run_skab_experiment
-            run_skab_experiment()
-        except Exception as e:
-            logger.error(f"SKAB pipeline hatası: {e}")
-
-    if parsed.mode in ("batadal", "all"):
-        logger.info("BATADAL pipeline başlatılıyor...")
-        try:
-            from src.pipelines.batadal_pipeline import run_batadal_experiment
-            run_batadal_experiment()
-        except Exception as e:
-            logger.error(f"BATADAL pipeline hatası: {e}")
-
-    if parsed.mode in ("params", "all"):
-        logger.info("Parametre duyarlılık analizi başlatılıyor...")
-        try:
-            from src.pipelines.param_sensitivity_pipeline import run_parameter_sensitivity
-            run_parameter_sensitivity(parsed.dataset)
-        except Exception as e:
-            logger.error(f"Parametre analizi hatası: {e}")
-
-    logger.info("Tüm deneyler tamamlandı. Sonuçlar: results/")
 
 if __name__ == "__main__":
     main()

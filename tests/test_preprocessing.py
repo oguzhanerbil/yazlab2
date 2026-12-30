@@ -27,11 +27,36 @@ class TestPreprocessor(unittest.TestCase):
         return pd.DataFrame(rng.standard_normal((n, features)), columns=[f"f{i}" for i in range(features)])
 
     def test_fit_transform_shape(self):
+        """Çok değişkenli (DL) çıktı tüm özellikleri, to_pc1 tek boyutu verir."""
         cfg = self._make_cfg(n_components=1)
         prep = Preprocessor(cfg)
         X = self._make_df()
         result = prep.fit_transform(X)
-        self.assertEqual(result.shape, (100, 1))
+        self.assertEqual(result.shape, (100, 5))
+        self.assertEqual(prep.to_pc1(result).shape, (100,))
+
+    def test_pc1_is_z_normalized_on_train(self):
+        """SAX N(0,1) varsayar: PC1 train üzerinde ortalama 0, std 1 olmalı."""
+        prep = Preprocessor(self._make_cfg())
+        X = self._make_df(n=500) * 7.0
+        z = prep.to_pc1(prep.fit_transform(X))
+        self.assertAlmostEqual(float(z.mean()), 0.0, places=6)
+        self.assertAlmostEqual(float(z.std()), 1.0, places=6)
+
+    def test_no_clipping_of_extremes(self):
+        """Anomali genelde uç değerdir; transform değerleri kırpmamalı."""
+        prep = Preprocessor(self._make_cfg())
+        prep.fit(self._make_df(n=200))
+        extreme = pd.DataFrame(np.full((1, 5), 50.0), columns=[f"f{i}" for i in range(5)])
+        self.assertGreater(float(prep.transform(extreme).max()), 10.0)
+
+    def test_missing_filled_with_train_median(self):
+        prep = Preprocessor(self._make_cfg())
+        X = self._make_df(n=200)
+        prep.fit(X)
+        X_te = pd.DataFrame([[np.nan] * 5], columns=X.columns)
+        expected = prep.transform(pd.DataFrame([X.median().values], columns=X.columns))
+        np.testing.assert_allclose(prep.transform(X_te), expected)
 
     def test_transform_without_fit_raises(self):
         cfg = self._make_cfg()
@@ -55,6 +80,7 @@ class TestPreprocessor(unittest.TestCase):
         X = pd.DataFrame(np.random.randn(50, 1), columns=["x"])
         result = prep.fit_transform(X)
         self.assertEqual(result.shape, (50, 1))
+        self.assertEqual(prep.to_pc1(result).shape, (50,))
 
     def test_minmax_scaler(self):
         cfg = self._make_cfg(scaler="minmax")

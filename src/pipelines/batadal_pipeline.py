@@ -1,198 +1,79 @@
 """
 BATADAL Deney Pipeline'ı.
-Zaman sıralı %60/%20/%20 bölme.
-5 random seed ile tekrarlanır.
+
+Protokol:
+  - Training Dataset 2, zaman sıralı %60 train / %20 doğrulama / %20 test
+  - 5 seed (DL ağırlık başlatma / karıştırma ve gürültü üretimi seed'e bağlıdır;
+    otomata deterministiktir, sonucu seed'den bağımsızdır)
+  - Zaman sıralı test kümesindeki sonuçlar seed bazında ayrıca kaydedilir;
+    test tahminleri McNemar testi için saklanır.
 """
 
 import os
-import sys
-import time
+import pickle
+
 import numpy as np
-import pandas as pd
-import joblib
-from threadpoolctl import threadpool_limits
-
-# --- TENSORFLOW MAC METAL DEADLOCK ÇÖZÜMÜ ---
-# TF'nin Mac GPU'suna bağlanıp sistemi kilitlemesini engeller, saf CPU'ya zorlar.
-os.environ['CUDA_VISIBLE_DEVICES'] = '-1'
-os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
-os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
-# --------------------------------------------
-
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from configs import config
-from src.data import BATADALLoader, Preprocessor, add_gaussian_noise
-from src.automata import ProbabilisticAutomata
-from src.models import ModelFactory, build_sequences
-from src.evaluation import compute_metrics, aggregate_seed_results, batadal_temporal_split
-from src.explainability import ExplainabilityEngine
-from src.utils import get_logger, ExperimentLogger
+from src.data import BATADALLoader
+from src.pipelines.experiment_core import SplitData, run_split
+from src.pipelines.skab_pipeline import _print_summary
+from src.utils import ExperimentLogger, get_logger
 
 logger = get_logger("BATADAL_Pipeline")
 
 
-def run_batadal_experiment() -> dict:
-    exp_cfg = config.experiment
-    exp_logger = ExperimentLogger(exp_cfg.results_dir)
-
+def run_batadal_experiment(models=None) -> list:
+    cfg = config
+    exp_logger = ExperimentLogger(cfg.experiment.results_dir)
     logger.info("=== BATADAL Deneyi Başlıyor ===")
 
-    loader = BATADALLoader(config.data)
+    loader = BATADALLoader(cfg.data)
     df = loader.load()
-    X_raw, y_raw = loader.get_features_and_target(df)
+    train_df, val_df, test_df = loader.temporal_split(df)
+    (X_tr, y_tr), (X_val, y_val), (X_te, y_te) = (
+        loader.get_features_and_target(d) for d in (train_df, val_df, test_df)
+    )
+    tcol = cfg.data.batadal_time_col
+    logger.info(f"BATADAL: {df.shape}, etiket sütunu: {cfg.data.batadal_target_col}, "
+                f"oran train/val/test = {y_tr.mean():.3f}/{y_val.mean():.3f}/{y_te.mean():.3f}")
+    logger.info(f"Zaman aralıkları: train {train_df[tcol].min()} → {train_df[tcol].max()}, "
+                f"val {val_df[tcol].min()} → {val_df[tcol].max()}, test {test_df[tcol].min()} → {test_df[tcol].max()}")
 
-    logger.info(f"BATADAL yüklendi: {X_raw.shape}, anomali oranı: {y_raw.mean():.3f}")
-
-    (X_train_raw, y_train), (X_val_raw, y_val), (X_test_raw, y_test) = batadal_temporal_split(
-        X_raw.values, y_raw.values,
-        train_ratio=config.data.batadal_train_ratio,
-        val_ratio=config.data.batadal_val_ratio,
+    split = SplitData(
+        X_train=X_tr, y_train=y_tr.values, seg_train=np.zeros(len(y_tr), dtype=int),
+        X_val=X_val, y_val=y_val.values, seg_val=np.zeros(len(y_val), dtype=int),
+        X_test=X_te, y_test=y_te.values, seg_test=np.zeros(len(y_te), dtype=int),
     )
 
-    all_results = {}
-    scenarios = ["original", "noise", "unseen"]
+    all_records, all_preds, artifacts = [], {}, None
+    for seed in cfg.experiment.random_seeds:
+        logger.info(f"Seed {seed}")
+        want_art = seed == cfg.experiment.plot_seed
+        records, preds, art = run_split(split, seed, cfg, models=models, collect_artifacts=want_art)
+        for r in records:
+            r.update({"dataset": "BATADAL", "seed": seed, "fold": None})
+            exp_logger.log(r)
+        all_records.extend(records)
+        all_preds[seed] = preds
+        if want_art:
+            artifacts = art
 
-    # =================================================================
-    # DEV ZIRH: TÜM SÜREÇ (AUTOMATA + DL) BU BLOĞUN İÇİNDE ÇALIŞACAK
-    # =================================================================
-    import sys
-    from contextlib import nullcontext
-    limit_ctx = threadpool_limits(limits=1, user_api='blas') if sys.platform == 'darwin' else nullcontext()
-    backend_ctx = joblib.parallel_backend('sequential') if sys.platform == 'darwin' else nullcontext()
-    with backend_ctx, limit_ctx:
-
-        # --- 1. KISIM: AUTOMATA ---
-        model_name = "Automata"
-        all_results[model_name] = {sc: [] for sc in scenarios}
-
-        for seed in exp_cfg.random_seeds:
-            logger.info(f"Automata Deneyi (BATADAL) | Seed: {seed} çalıştırılıyor...")
-            np.random.seed(seed)
-
-            prep = Preprocessor(config.preprocessing)
-            X_tr_p = prep.fit_transform(pd.DataFrame(X_train_raw))
-            X_val_p = prep.transform(pd.DataFrame(X_val_raw))
-            X_te_p = prep.transform(pd.DataFrame(X_test_raw))
-
-            train_series = X_tr_p.flatten()
-
-            automata = ProbabilisticAutomata(config.automata)
-            automata.fit(train_series)
-
-            engine = ExplainabilityEngine(automata)
-
-            for scenario in scenarios:
-                if scenario == "noise":
-                    X_in = add_gaussian_noise(X_te_p, std=exp_cfg.noise_std, seed=seed)
-                else:
-                    X_in = X_te_p
-
-                test_series = X_in.flatten()
-                predictions, explanations = automata.predict(test_series)
-                min_len = min(len(predictions), len(y_test))
-                metrics = compute_metrics(y_test[:min_len], predictions[:min_len])
-                metrics["seed"] = seed
-                metrics["n_states"] = automata.get_state_count()
-                metrics["n_transitions"] = automata.get_transition_density()
-
-                if scenario == "unseen":
-                    unseen_count = sum(1 for e in explanations if e["status"] == "unseen")
-                    metrics["unseen_rate"] = round(unseen_count / max(len(explanations), 1), 4)
-                    metrics["det_rate"] = metrics.get("recall", 0)
-                    metrics["map_acc"] = 1 - metrics["unseen_rate"]
-
-                all_results[model_name][scenario].append(metrics)
-
-                exp_logger.log({
-                    "experiment": "BATADAL",
-                    "model": model_name,
-                    "seed": seed,
-                    "scenario": scenario,
-                    "metrics": metrics,
-                })
-
-            if seed == exp_cfg.random_seeds[-1]:
-                logger.info("Örnek açıklama çıktısı (ilk 3):")
-                for exp_item in explanations[:3]:
-                    logger.info(engine.format_decision(exp_item))
-
-        # --- 2. KISIM: DERİN ÖĞRENME MODELLERİ ---
-        seq_len = config.deep_learning.sequence_length
-
-        for model_name in ["LSTM", "GRU", "1D-CNN"]:
-            all_results[model_name] = {sc: [] for sc in scenarios}
-            logger.info(f"Derin Öğrenme Modeli (BATADAL): {model_name} deneyi başlatılıyor...")
-            for seed in exp_cfg.random_seeds:
-                logger.info(f"DL Model (BATADAL): {model_name} | Seed: {seed} eğitiliyor...")
-                np.random.seed(seed)
-
-                prep = Preprocessor(config.preprocessing)
-                X_tr_p = prep.fit_transform(pd.DataFrame(X_train_raw))
-                X_val_p = prep.transform(pd.DataFrame(X_val_raw))
-                X_te_p = prep.transform(pd.DataFrame(X_test_raw))
-
-                for scenario in ["original", "noise"]:
-                    if scenario == "noise":
-                        X_te_in = add_gaussian_noise(X_te_p, std=exp_cfg.noise_std, seed=seed)
-                    else:
-                        X_te_in = X_te_p
-
-                    try:
-                        X_tr_seq, y_tr_seq = build_sequences(X_tr_p, y_train, seq_len)
-                        X_val_seq, y_val_seq = build_sequences(X_val_p, y_val, seq_len)
-                        X_te_seq, y_te_seq = build_sequences(X_te_in, y_test, seq_len)
-                    except ValueError as e:
-                        logger.warning(f"Sekans oluşturulamadı: {e}")
-                        continue
-
-                    # TensorFlow modelleri burada başlatılır
-                    model = ModelFactory.create(model_name, config.deep_learning)
-                    input_shape = (X_tr_seq.shape[1], X_tr_seq.shape[2])
-                    model.build(input_shape, seed=seed)
-
-                    t0 = time.time()
-                    model.fit(X_tr_seq, y_tr_seq, X_val_seq, y_val_seq)
-                    train_time = time.time() - t0
-
-                    t1 = time.time()
-                    y_pred = model.predict(X_te_seq)
-                    y_proba = model.predict_proba(X_te_seq)
-                    infer_time = time.time() - t1
-
-                    metrics = compute_metrics(y_te_seq, y_pred, y_proba)
-                    metrics["seed"] = seed
-                    metrics["train_time_s"] = round(train_time, 2)
-                    metrics["infer_time_s"] = round(infer_time, 4)
-
-                    all_results[model_name][scenario].append(metrics)
-                    exp_logger.log({
-                        "experiment": "BATADAL",
-                        "model": model_name,
-                        "seed": seed,
-                        "scenario": scenario,
-                        "metrics": metrics,
-                    })
-
-    # ZIRH BURADA BİTİYOR, SONUÇLARI YAZDIRIYORUZ
-    log_path = exp_logger.save("batadal_results.json")
-    logger.info(f"BATADAL sonuçları kaydedildi: {log_path}")
-
-    print("\n" + "=" * 70)
-    print("BATADAL SONUÇ ÖZETİ (Ortalama F1 ± Std)")
-    print("=" * 70)
-    for mdl, scenario_data in all_results.items():
-        for scenario, results in scenario_data.items():
-            if not results:
-                continue
-            f1_values = [r.get("f1", 0) for r in results if "f1" in r]
-            if f1_values:
-                print(
-                    f"{mdl:12s} | {scenario:8s} | "
-                    f"F1 = {np.mean(f1_values):.4f} ± {np.std(f1_values):.4f}"
-                )
-
-    return all_results
+    path = exp_logger.save("batadal_results.json")
+    logger.info(f"BATADAL sonuçları kaydedildi: {path}")
+    out_dir = cfg.experiment.results_dir
+    np.savez_compressed(
+        os.path.join(out_dir, "batadal_test_predictions.npz"),
+        y_test=y_te.values,
+        time=test_df[tcol].astype(str).values,
+        **{f"{seed}__{m}": p for seed, d in all_preds.items() for m, p in d.items()},
+    )
+    if artifacts is not None:
+        artifacts["time_test"] = test_df[tcol].values
+        with open(os.path.join(out_dir, "batadal_artifacts.pkl"), "wb") as fh:
+            pickle.dump(artifacts, fh)
+    _print_summary(all_records, "BATADAL")
+    return all_records
 
 
 if __name__ == "__main__":

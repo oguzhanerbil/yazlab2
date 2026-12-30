@@ -1,0 +1,100 @@
+{
+  "summary": {
+    "total_windows": 2234,
+    "anomaly_windows": 2228,
+    "unseen_windows": 8
+  },
+  "threshold": 0.9223304140787273,
+  "examples": [
+    {
+      "time_step": 397,
+      "rows": [
+        800,
+        801
+      ],
+      "state": "cccc",
+      "state_mapped_to": null,
+      "pattern": "cccc",
+      "status": "seen",
+      "mapped_to": null,
+      "edit_distance": null,
+      "transitions": [
+        {
+          "from": "cccc",
+          "to": "cccc",
+          "probability": 0.96038,
+          "similarity_weight": 1.0
+        },
+        {
+          "from": "cccc",
+          "to": "cccc",
+          "probability": 0.96038,
+          "similarity_weight": 1.0
+        }
+      ],
+      "probability": 0.92233041,
+      "path_probability": 0.92233041,
+      "threshold": 0.92233041,
+      "decision": "anomaly",
+      "confidence_score": 0.92233041,
+      "confidence_level": "Low",
+      "example": "en düşük olasılıklı yol",
+      "counterfactual": [
+        {
+          "alternative_pattern": "cccc",
+          "transition_probability": 0.96038,
+          "path_probability": 0.92233041,
+          "decision": "anomaly"
+        },
+        {
+          "alternative_pattern": "cccb",
+          "transition_probability": 0.010301,
+          "path_probability": 0.00989298,
+          "decision": "anomaly"
+        }
+      ]
+    },
+    {
+      "time_step": 1,
+      "rows": [
+        8,
+        9
+      ],
+      "state": "cccc",
+      "state_mapped_to": null,
+      "pattern": "cccc",
+      "status": "seen",
+      "mapped_to": null,
+      "edit_distance": null,
+      "transitions": [
+        {
+          "from": "cccc",
+          "to": "cccc",
+          "probability": 0.96038,
+          "similarity_weight": 1.0
+        }
+      ],
+      "probability": 0.96038035,
+      "path_probability": 0.96038035,
+      "threshold": 0.92233041,
+      "decision": "normal",
+      "confidence_score": 0.96038035,
+      "confidence_level": "Medium",
+      "example": "yüksek olasılıklı (normal) yol",
+      "counterfactual": [
+        {
+          "alternative_pattern": "cccc",
+          "transition_probability": 0.96038,
+          "path_probability": 0.96038035,
+          "decision": "normal"
+        },
+        {
+          "alternative_pattern": "cccb",
+          "transition_probability": 0.010301,
+          "path_probability": 0.01030111,
+          "decision": "anomaly"
+        }
+      ]
+    }
+  ]
+}

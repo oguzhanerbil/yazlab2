@@ -1,0 +1,166 @@
+{
+  "summary": {
+    "total_windows": 415,
+    "anomaly_windows": 27,
+    "unseen_windows": 8
+  },
+  "threshold": 0.0015838206627680053,
+  "examples": [
+    {
+      "time_step": 154,
+      "rows": [
+        314,
+        315
+      ],
+      "state": "aacc",
+      "state_mapped_to": null,
+      "pattern": "acca",
+      "status": "unseen",
+      "mapped_to": "accc",
+      "edit_distance": 1,
+      "transitions": [
+        {
+          "from": "aaac",
+          "to": "aacc",
+          "probability": 0.255102,
+          "similarity_weight": 1.0
+        },
+        {
+          "from": "aacc",
+          "to": "accc",
+          "probability": 0.294118,
+          "similarity_weight": 0.5
+        }
+      ],
+      "probability": 0.03751501,
+      "path_probability": 0.03751501,
+      "threshold": 0.00158382,
+      "decision": "normal",
+      "confidence_score": 0.03751501,
+      "confidence_level": "Medium",
+      "example": "unseen pattern (Levenshtein eşlemesi)",
+      "counterfactual": [
+        {
+          "alternative_pattern": "accc",
+          "transition_probability": 0.294118,
+          "path_probability": 0.07503001,
+          "decision": "normal"
+        },
+        {
+          "alternative_pattern": "accb",
+          "transition_probability": 0.098039,
+          "path_probability": 0.02501,
+          "decision": "normal"
+        }
+      ]
+    },
+    {
+      "time_step": 302,
+      "rows": [
+        610,
+        611
+      ],
+      "state": "bcab",
+      "state_mapped_to": "bccb",
+      "pattern": "cabc",
+      "status": "unseen",
+      "mapped_to": "aabc",
+      "edit_distance": 1,
+      "transitions": [
+        {
+          "from": "cbca",
+          "to": "bccb",
+          "probability": 0.014925,
+          "similarity_weight": 0.5
+        },
+        {
+          "from": "bccb",
+          "to": "aabc",
+          "probability": 0.010204,
+          "similarity_weight": 0.5
+        }
+      ],
+      "probability": 3.807e-05,
+      "path_probability": 3.807e-05,
+      "threshold": 0.00158382,
+      "decision": "anomaly",
+      "confidence_score": 3.807e-05,
+      "confidence_level": "Low",
+      "example": "en düşük olasılıklı yol",
+      "counterfactual": [
+        {
+          "alternative_pattern": "ccbb",
+          "transition_probability": 0.204082,
+          "path_probability": 0.001523,
+          "decision": "anomaly"
+        },
+        {
+          "alternative_pattern": "ccba",
+          "transition_probability": 0.142857,
+          "path_probability": 0.0010661,
+          "decision": "anomaly"
+        },
+        {
+          "alternative_pattern": "ccbc",
+          "transition_probability": 0.030612,
+          "path_probability": 0.00022845,
+          "decision": "anomaly"
+        }
+      ]
+    },
+    {
+      "time_step": 207,
+      "rows": [
+        420,
+        421
+      ],
+      "state": "aabb",
+      "state_mapped_to": null,
+      "pattern": "abbb",
+      "status": "seen",
+      "mapped_to": null,
+      "edit_distance": null,
+      "transitions": [
+        {
+          "from": "aaab",
+          "to": "aabb",
+          "probability": 0.185185,
+          "similarity_weight": 1.0
+        },
+        {
+          "from": "aabb",
+          "to": "abbb",
+          "probability": 0.139785,
+          "similarity_weight": 1.0
+        }
+      ],
+      "probability": 0.0258861,
+      "path_probability": 0.0258861,
+      "threshold": 0.00158382,
+      "decision": "normal",
+      "confidence_score": 0.0258861,
+      "confidence_level": "Medium",
+      "example": "yüksek olasılıklı (normal) yol",
+      "counterfactual": [
+        {
+          "alternative_pattern": "abbb",
+          "transition_probability": 0.139785,
+          "path_probability": 0.0258861,
+          "decision": "normal"
+        },
+        {
+          "alternative_pattern": "abba",
+          "transition_probability": 0.11828,
+          "path_probability": 0.02190362,
+          "decision": "normal"
+        },
+        {
+          "alternative_pattern": "abbc",
+          "transition_probability": 0.086022,
+          "path_probability": 0.01592991,
+          "decision": "normal"
+        }
+      ]
+    }
+  ]
+}

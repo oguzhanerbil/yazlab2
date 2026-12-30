@@ -1,0 +1,86 @@
+{
+  "A_strict": {
+    "baseline": false,
+    "scaler": null,
+    "prior": false,
+    "f1_mean": 0.5161148083656344,
+    "f1_std": 0.03162090632227937,
+    "roc_auc_mean": 0.4511993127887446,
+    "roc_auc_std": 0.05860144852676453,
+    "pc1_explained_variance": 0.29462466454377806,
+    "pc1_abs_loadings": {
+      "Accelerometer1RMS": 0.507,
+      "Accelerometer2RMS": 0.166,
+      "Current": 0.025,
+      "Pressure": 0.041,
+      "Temperature": 0.585,
+      "Thermocouple": 0.576,
+      "Voltage": 0.017,
+      "Volume Flow RateRMS": 0.186
+    },
+    "n_runs": 25
+  },
+  "B_baseline": {
+    "baseline": true,
+    "scaler": null,
+    "prior": false,
+    "f1_mean": 0.5127455070350272,
+    "f1_std": 0.03985066747805268,
+    "roc_auc_mean": 0.49150460289608083,
+    "roc_auc_std": 0.07209126702999126,
+    "pc1_explained_variance": 0.18925775386038782,
+    "pc1_abs_loadings": {
+      "Accelerometer1RMS": 0.559,
+      "Accelerometer2RMS": 0.581,
+      "Current": 0.066,
+      "Pressure": 0.025,
+      "Temperature": 0.46,
+      "Thermocouple": 0.197,
+      "Voltage": 0.038,
+      "Volume Flow RateRMS": 0.243
+    },
+    "n_runs": 25
+  },
+  "C_baseline_noscale": {
+    "baseline": true,
+    "scaler": "none",
+    "prior": false,
+    "f1_mean": 0.5698119696563942,
+    "f1_std": 0.13049640343770313,
+    "roc_auc_mean": 0.6303859767720029,
+    "roc_auc_std": 0.1132363929677457,
+    "pc1_explained_variance": 0.47548799082732246,
+    "pc1_abs_loadings": {
+      "Accelerometer1RMS": 0.021,
+      "Accelerometer2RMS": 0.035,
+      "Current": 0.006,
+      "Pressure": 0.004,
+      "Temperature": 0.47,
+      "Thermocouple": 0.058,
+      "Voltage": 0.001,
+      "Volume Flow RateRMS": 0.778
+    },
+    "n_runs": 25
+  },
+  "D_C_plus_prior": {
+    "baseline": true,
+    "scaler": "none",
+    "prior": true,
+    "f1_mean": 0.5604685626410048,
+    "f1_std": 0.13641418969987654,
+    "roc_auc_mean": 0.6577371924961214,
+    "roc_auc_std": 0.12212620472470588,
+    "pc1_explained_variance": 0.47548799082732246,
+    "pc1_abs_loadings": {
+      "Accelerometer1RMS": 0.021,
+      "Accelerometer2RMS": 0.035,
+      "Current": 0.006,
+      "Pressure": 0.004,
+      "Temperature": 0.47,
+      "Thermocouple": 0.058,
+      "Voltage": 0.001,
+      "Volume Flow RateRMS": 0.778
+    },
+    "n_runs": 25
+  }
+}

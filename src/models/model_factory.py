@@ -175,7 +175,7 @@ class ModelFactory:
                 f"{metadata.model_class.__name__} BaseModel'den türemeli"
             )
         
-        normalized_name = metadata.name.upper().replace(" ", "_")
+        normalized_name = metadata.name.upper().replace(" ", "_").replace("-", "_")
         self._registry[normalized_name] = metadata
         
         self._logger.info(f"Model kaydedildi: {metadata.name}")

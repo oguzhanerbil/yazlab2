@@ -1,85 +1,117 @@
 """
-Modeller Arasındaki Farkların İstatistiksel Anlamlılığını Wilcoxon Testi İle Hesaplayan Script.
+Model farklarının istatistiksel anlamlılığı.
+
+SKAB   : Wilcoxon işaretli sıra testi, eşleştirilmiş (seed, fold) F1 değerleri
+         (5 seed x 5 fold = 25 çift) + Holm düzeltmesi. Ayrıca her model için
+         original vs noise eşleştirilmiş Wilcoxon (gürültü etkisi anlamlı mı?).
+BATADAL: McNemar testi, aynı zaman sıralı test satırlarında ikili model tahminleri
+         (her seed için ayrı) + Holm düzeltmesi. 5 seed ile Wilcoxon'un en küçük
+         iki yönlü p-değeri 0.0625 olduğundan Wilcoxon yalnızca bilgi amaçlıdır.
 """
 
-import os
-import sys
+import itertools
 import json
-import numpy as np
-from scipy.stats import wilcoxon
+import os
+from typing import Dict, List
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+import numpy as np
 
 from configs import config
+from src.evaluation.metrics import holm_correction, mcnemar_test, wilcoxon_test
 
-def run_tests():
-    print("=== İSTATİSTİKSEL ANALİZ (WILCOXON SIGNED-RANK TEST) ===")
-    
-    skab_results_path = os.path.join(config.experiment.results_dir, "skab_results.json")
-    if not os.path.exists(skab_results_path):
-        print(f"Hata: SKAB sonuç dosyası bulunamadı: {skab_results_path}")
-        return
 
-    with open(skab_results_path, "r") as f:
-        skab_data = json.load(f)
+def _load(name: str) -> List[dict]:
+    path = os.path.join(config.experiment.results_dir, name)
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
 
-    # 1. Her model için 25 fold*seed F1-score'unu topla (orijinal senaryo)
-    model_f1s = {}
-    for entry in skab_data:
-        model_name = entry["model"]
-        scenario = entry.get("scenario", "original")
-        if scenario == "original":
-            f1 = entry["metrics"].get("f1", 0.0)
-            if model_name not in model_f1s:
-                model_f1s[model_name] = []
-            model_f1s[model_name].append(f1)
 
-    models = list(model_f1s.keys())
-    print(f"Bulunan modeller: {models}")
+def _paired_f1(records: List[dict], scenario: str) -> Dict[str, Dict[tuple, float]]:
+    out: Dict[str, Dict[tuple, float]] = {}
+    for r in records:
+        if r["model"].startswith("_") or r.get("scenario") != scenario or "f1" not in r:
+            continue
+        out.setdefault(r["model"], {})[(r.get("seed"), r.get("fold"))] = r["f1"]
+    return out
+
+
+def skab_tests(records: List[dict]) -> dict:
+    alpha = config.experiment.significance_level
+    f1 = _paired_f1(records, "original")
+    models = list(f1)
+    pairs = []
+    for a, b in itertools.combinations(models, 2):
+        keys = sorted(set(f1[a]) & set(f1[b]), key=str)
+        sa, sb = [f1[a][k] for k in keys], [f1[b][k] for k in keys]
+        stat, p = wilcoxon_test(sa, sb)
+        pairs.append({"model_1": a, "model_2": b, "n_pairs": len(keys),
+                      "mean_f1_1": float(np.mean(sa)), "mean_f1_2": float(np.mean(sb)),
+                      "median_diff": float(np.median(np.array(sa) - np.array(sb))),
+                      "statistic": stat, "p_value": p})
+    for p, adj in zip(pairs, holm_correction([x["p_value"] for x in pairs])):
+        p["p_holm"] = adj
+        p["significant"] = bool(adj < alpha)
+
+    noise = _paired_f1(records, "noise")
+    robustness = []
     for m in models:
-        print(f"{m} - Toplam F1 sayısı: {len(model_f1s[m])}, Ortalama: {np.mean(model_f1s[m]):.4f}")
+        keys = sorted(set(f1[m]) & set(noise.get(m, {})), key=str)
+        so, sn = [f1[m][k] for k in keys], [noise[m][k] for k in keys]
+        stat, p = wilcoxon_test(so, sn)
+        robustness.append({"model": m, "mean_original": float(np.mean(so)), "mean_noise": float(np.mean(sn)),
+                           "mean_drop": float(np.mean(np.array(so) - np.array(sn))),
+                           "statistic": stat, "p_value": p, "significant": bool(p < alpha)})
+    return {"test": "Wilcoxon signed-rank (paired seed x fold F1), Holm", "pairwise": pairs,
+            "original_vs_noise": robustness}
 
-    print("\nPairwise Wilcoxon P-Values (SKAB - Original Scenario):")
-    print("-" * 50)
-    
-    # Wilcoxon testini ikili olarak uygula
-    results_table = []
-    for i in range(len(models)):
-        for j in range(i + 1, len(models)):
-            m1, m2 = models[i], models[j]
-            scores1 = model_f1s[m1]
-            scores2 = model_f1s[m2]
-            
-            # Değerlerin boyutunu eşitle (garanti amaçlı)
-            min_len = min(len(scores1), len(scores2))
-            s1 = np.array(scores1[:min_len])
-            s2 = np.array(scores2[:min_len])
-            
-            # Fark sıfırdan farklı olan durumları kontrol et
-            if np.all(s1 == s2):
-                p_val = 1.0
-                stat = 0.0
-            else:
-                try:
-                    stat, p_val = wilcoxon(s1, s2)
-                except Exception as e:
-                    stat, p_val = 0.0, 1.0
-            
-            sig = "ANLAMLI" if p_val < 0.05 else "ANLAMSIZ"
-            print(f"{m1:12s} vs {m2:12s} | Stat = {stat:6.1f} | P-Value = {p_val:.6f} ({sig})")
-            results_table.append({
-                "model_1": m1,
-                "model_2": m2,
-                "statistic": float(stat),
-                "p_value": float(p_val),
-                "significant": bool(p_val < 0.05)
-            })
-            
-    # Sonuçları JSON olarak kaydet
+
+def batadal_tests(records: List[dict]) -> dict:
+    alpha = config.experiment.significance_level
+    path = os.path.join(config.experiment.results_dir, "batadal_test_predictions.npz")
+    out = {"test": "McNemar (aynı test satırları, seed bazında), Holm", "per_seed": {}, "wilcoxon_info": []}
+    if os.path.exists(path):
+        data = np.load(path, allow_pickle=True)
+        y = data["y_test"]
+        preds: Dict[int, Dict[str, np.ndarray]] = {}
+        for key in data.files:
+            if "__" in key:
+                seed, model = key.split("__", 1)
+                preds.setdefault(int(seed), {})[model] = data[key]
+        for seed, pm in preds.items():
+            rows = []
+            for a, b in itertools.combinations(list(pm), 2):
+                res = mcnemar_test(y, pm[a], pm[b])
+                rows.append({"model_1": a, "model_2": b, **res})
+            for r, adj in zip(rows, holm_correction([r["p_value"] for r in rows])):
+                r["p_holm"] = adj
+                r["significant"] = bool(adj < alpha)
+            out["per_seed"][str(seed)] = rows
+    f1 = _paired_f1(records, "original")
+    for a, b in itertools.combinations(list(f1), 2):
+        keys = sorted(set(f1[a]) & set(f1[b]), key=str)
+        stat, p = wilcoxon_test([f1[a][k] for k in keys], [f1[b][k] for k in keys])
+        out["wilcoxon_info"].append({"model_1": a, "model_2": b, "n_pairs": len(keys), "p_value": p})
+    return out
+
+
+def run_tests() -> dict:
+    results = {}
+    skab = _load("skab_results.json")
+    if skab:
+        results["SKAB"] = skab_tests(skab)
+    bat = _load("batadal_results.json")
+    if bat:
+        results["BATADAL"] = batadal_tests(bat)
     out_path = os.path.join(config.experiment.results_dir, "statistical_tests.json")
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(results_table, f, indent=2)
-    print(f"\nİstatistiksel test sonuçları kaydedildi: {out_path}")
+    with open(out_path, "w", encoding="utf-8") as fh:
+        json.dump(results, fh, indent=2, ensure_ascii=False)
+    print(f"İstatistiksel test sonuçları kaydedildi: {out_path}")
+    return results
+
 
 if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
     run_tests()
